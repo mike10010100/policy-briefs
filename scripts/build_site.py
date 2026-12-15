@@ -495,6 +495,12 @@ def build_series_nav_html(active_slug: str | None) -> str:
     ov_cls = "series-pill active" if active_slug is None else "series-pill"
     ov_aria = ' aria-current="page"' if active_slug is None else ""
     items.append(f'<a class="{ov_cls}" href="{prefix}"{ov_aria}>Overview</a>')
+    pe = data.PLAIN_ENGLISH
+    pe_cur = active_slug == pe["slug"]
+    pe_cls = "series-pill active" if pe_cur else "series-pill"
+    pe_aria = ' aria-current="page"' if pe_cur else ""
+    pe_href = "./" if pe_cur else f"{prefix}{pe['slug']}/"
+    items.append(f'<a class="{pe_cls}" href="{pe_href}"{pe_aria}>{h_text(pe["nav_label"])}</a>')
     for sp in data.SPOKES:
         is_cur = active_slug == sp["slug"]
         cls = "series-pill active" if is_cur else "series-pill"
@@ -926,6 +932,10 @@ def build_hub_web_html(pdf_pages: int, spoke_pdf_pages: dict[str, int]) -> str:
         <a class="btn btn-primary" href="./{hub['pdf_filename']}">
           {SVG_DOWNLOAD}
           Download Overview PDF ({pdf_pages} pp.)
+        </a>
+        <a class="btn" href="./{data.PLAIN_ENGLISH['slug']}/">
+          {SVG_BOOK}
+          Plain-English Guide
         </a>
         <a class="btn" href="./{hub['md_filename']}">
           {SVG_MD}
@@ -1610,7 +1620,531 @@ def build_spoke_web_html(sp: dict, idx: int, pdf_pages: int) -> str:
 """
 
 
-def build_root_index_html(hub_pages: int, spoke_pdf_pages: dict[str, int]) -> str:
+def build_companion_md() -> str:
+    pe = data.PLAIN_ENGLISH
+    lines = [
+        "**READER'S COMPANION GUIDE**",
+        f"Series: {pe['code']}",
+        f"Prepared by: {data.SITE['author']}",
+        f"Date: {pe['date']}",
+        f"Subject: {pe['subtitle']}",
+        "",
+        "### Bottom line up front",
+        "",
+    ]
+    for p in pe["bluf_paragraphs"]:
+        lines.extend([render_md_inline(p), ""])
+    lines.extend([render_md_inline(pe["bluf_goal"]), ""])
+
+    for tp in pe["topics"]:
+        lines.extend([f"### {tp['heading']}", "", f"What is at risk: {render_md_inline(tp['risk'])}", ""])
+        for act in tp["actions"]:
+            lines.append(f"* {render_md_inline(act)}")
+        lines.extend(["", render_md_inline(tp["everyday_note"]), ""])
+        rel = "; ".join(f"[{r['code']}: {r['label']}](../{r['slug']}/)" for r in tp["related_spokes"])
+        lines.extend([f"Underlying statutory brief(s): {rel}", ""])
+
+    lines.extend(["### Independent sources worth following", ""])
+    for grp in pe["source_groups"]:
+        lines.extend([f"#### {grp['title']}", ""])
+        for item in grp["items"]:
+            lines.extend(
+                [
+                    f"**{item['name']}** ({item['url_label']} · Bluesky {item['bluesky_handle']})",
+                    f"Funding: {render_md_inline(item['funding'])}",
+                    render_md_inline(item["why"]),
+                    render_md_inline(item["caveat"]),
+                    "",
+                ]
+            )
+
+    lines.extend(["---", "Selection and funding note:", "", render_md_inline(pe["funding_disclosure"]), ""])
+    return "\n".join(lines)
+
+
+def build_companion_print_html() -> str:
+    pe = data.PLAIN_ENGLISH
+    bluf_html = "\n".join(
+        [f"      <p>{render_print_inline(p)}</p>" for p in pe["bluf_paragraphs"]]
+        + [f"      <p>{render_print_inline(pe['bluf_goal'])}</p>"]
+    )
+
+    topic_blocks: list[str] = []
+    for tp in pe["topics"]:
+        acts_html = "\n".join(f"        <li>{render_print_inline(a)}</li>" for a in tp["actions"])
+        rel = "; ".join(f"{r['code']} ({r['slug']})" for r in tp["related_spokes"])
+        topic_blocks.append(
+            f'    <section class="topic-block">\n'
+            f"      <h3>{h_text(tp['heading'])}</h3>\n"
+            f'      <p class="risk-line"><strong>What is at risk:</strong> {render_print_inline(tp["risk"])}</p>\n'
+            f'      <ul class="action-bullets">\n{acts_html}\n      </ul>\n'
+            f'      <p class="note-line">{render_print_inline(tp["everyday_note"])}</p>\n'
+            f'      <p class="deep-link-line">Underlying statutory brief(s): {h_text(rel)}</p>\n'
+            f"    </section>"
+        )
+
+    src_groups_html: list[str] = []
+    for grp in pe["source_groups"]:
+        cards = []
+        for item in grp["items"]:
+            cards.append(
+                f'        <div class="source-print-item">\n'
+                f'          <div class="source-print-name">{h_text(item["name"])} <span class="source-print-meta">({h_text(item["url_label"])} &middot; {h_text(item["bluesky_handle"])})</span></div>\n'
+                f'          <p class="source-print-funding">{render_print_inline(item["funding"])}</p>\n'
+                f'          <p class="source-print-why">{render_print_inline(item["why"])}</p>\n'
+                f'          <p class="source-print-caveat">{render_print_inline(item["caveat"])}</p>\n'
+                f"        </div>"
+            )
+        src_groups_html.append(
+            f'      <div class="source-print-group">\n'
+            f"        <h4>{h_text(grp['title'])}</h4>\n"
+            f'        <div class="source-print-grid">\n' + "\n".join(cards) + "\n        </div>\n"
+            f"      </div>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reader's Companion - {h_text(pe['title'])}</title>
+  <style>
+    @page {{
+      size: letter;
+      margin: 0.46in 0.6in 0.54in 0.6in;
+      @bottom-left {{
+        content: "SERIES 2026-01 PLAIN-ENGLISH GUIDE  |  MICHAEL PAULAUSKI  |  {pe['date_upper']}";
+        font-family: 'Liberation Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        letter-spacing: 0.03em;
+      }}
+      @bottom-right {{
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Liberation Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }}
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
+      font-size: 9.1pt;
+      line-height: 1.34;
+      color: #111827;
+      background: #ffffff;
+    }}
+    .header-block {{
+      border-top: 2.5pt solid #0f172a;
+      border-bottom: 0.75pt solid #cbd5e1;
+      padding: 6pt 0 5pt 0;
+      margin-bottom: 7pt;
+    }}
+    .doc-label {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin: 0 0 4pt 0;
+    }}
+    .meta-table {{
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.28;
+      color: #1e293b;
+    }}
+    .meta-table td {{ padding: 0.8pt 0; vertical-align: top; }}
+    .meta-label {{ width: 88pt; font-weight: 700; color: #334155; }}
+    .bluf-box {{
+      background: #f8fafc;
+      border-left: 3pt solid #1e3a5f;
+      padding: 6.5pt 10pt;
+      margin: 0 0 8pt 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }}
+    .bluf-box h3 {{ margin: 0 0 3pt 0; color: #1e3a5f; }}
+    .bluf-box p:last-child {{ margin-bottom: 0; }}
+    .topic-block {{
+      margin-bottom: 7pt;
+    }}
+    h3 {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 8pt 0 3pt 0;
+      line-height: 1.22;
+      break-after: avoid;
+      page-break-after: avoid;
+    }}
+    .topic-block h3 {{ margin-top: 0; }}
+    h4 {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e3a5f;
+      margin: 6pt 0 3pt 0;
+      border-bottom: 0.6pt solid #cbd5e1;
+      padding-bottom: 1.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }}
+    p {{ margin: 0 0 3.5pt 0; orphans: 3; widows: 3; text-align: left; }}
+    .risk-line {{
+      background: #f8fafc;
+      padding: 3.5pt 6pt;
+      border-left: 2pt solid #94a3b8;
+      margin-bottom: 4pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }}
+    ul.action-bullets {{
+      margin: 0 0 4pt 0;
+      padding-left: 13pt;
+    }}
+    ul.action-bullets li {{ margin-bottom: 2pt; }}
+    ul.action-bullets li:last-child {{ margin-bottom: 0; }}
+    .note-line {{
+      font-size: 8.55pt;
+      color: #1e293b;
+      margin-bottom: 2.5pt;
+    }}
+    .deep-link-line {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 7.8pt;
+      color: #475569;
+      margin: 0;
+    }}
+    .sources-section {{ margin-top: 9pt; }}
+    .source-print-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5.5pt 9pt;
+    }}
+    .source-print-item {{
+      border-top: 1pt solid #cbd5e1;
+      padding-top: 3pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }}
+    .source-print-name {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.5pt;
+    }}
+    .source-print-meta {{
+      font-weight: 400;
+      color: #475569;
+      font-size: 7.6pt;
+    }}
+    .source-print-funding {{
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 7.5pt;
+      color: #475569;
+      margin-bottom: 2pt;
+    }}
+    .source-print-why {{
+      font-size: 8.15pt;
+      line-height: 1.28;
+      margin-bottom: 2pt;
+    }}
+    .source-print-caveat {{
+      font-size: 7.65pt;
+      line-height: 1.25;
+      color: #475569;
+      margin: 0;
+    }}
+    .disclosure-print {{
+      margin-top: 7pt;
+      padding-top: 5pt;
+      border-top: 0.75pt solid #cbd5e1;
+      font-size: 8pt;
+      line-height: 1.29;
+      color: #334155;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }}
+  </style>
+</head>
+<body>
+  <header class="header-block">
+    <div class="doc-label">Reader's Companion Guide</div>
+    <table class="meta-table">
+      <tr><td class="meta-label">Series:</td><td>{h_text(pe['code'])}</td></tr>
+      <tr><td class="meta-label">Prepared by:</td><td>{h_text(data.SITE['author'])}</td></tr>
+      <tr><td class="meta-label">Date:</td><td>{h_text(pe['date'])}</td></tr>
+      <tr><td class="meta-label">Subject:</td><td>{h_text(pe['subtitle'])}</td></tr>
+    </table>
+  </header>
+
+  <section class="bluf-box">
+    <h3>Bottom line up front</h3>
+{bluf_html}
+  </section>
+
+{chr(10).join(topic_blocks)}
+
+  <section class="sources-section">
+    <h3>Independent sources worth following</h3>
+{chr(10).join(src_groups_html)}
+  </section>
+
+  <section class="disclosure-print">
+    <p>{render_print_inline(pe['funding_disclosure'])}</p>
+  </section>
+</body>
+</html>
+"""
+
+
+def build_companion_web_html(pdf_pages: int) -> str:
+    pe = data.PLAIN_ENGLISH
+
+    mobile_links = [
+        '        <li><a href="#bluf">Bottom line up front</a></li>',
+        *[f'        <li><a href="#{tp["id"]}">{tp["toc_num"]}. {h_text(tp["toc_label"])}</a></li>' for tp in pe["topics"]],
+        '        <li><a href="#independent-sources">Independent sources to follow</a></li>',
+    ]
+
+    toc_links = [
+        '        <li><a class="toc-link" href="#bluf"><span class="toc-num">&bull;</span><span>Bottom line up front</span></a></li>',
+        *[
+            f'        <li><a class="toc-link" href="#{tp["id"]}"><span class="toc-num">{tp["toc_num"]}</span><span>{h_text(tp["toc_label"])}</span></a></li>'
+            for tp in pe["topics"]
+        ],
+        '        <li><a class="toc-link" href="#independent-sources"><span class="toc-num">&bull;</span><span>Independent sources</span></a></li>',
+    ]
+
+    bluf_ps = "\n".join(f'        <p data-verbatim>{render_print_inline(p)}</p>' for p in pe["bluf_paragraphs"])
+
+    topic_sections: list[str] = []
+    for tp in pe["topics"]:
+        actions_html = "\n".join(f"          <li>{render_print_inline(a)}</li>" for a in tp["actions"])
+        rel_links_html = "\n".join(
+            f'            <li><span class="deep-link-code">{h_text(r["code"])}</span>'
+            f'<a href="../{r["slug"]}/">{h_text(r["label"])}</a></li>'
+            for r in tp["related_spokes"]
+        )
+        topic_sections.append(
+            f'      <section id="{tp["id"]}" class="brief-section">\n'
+            f'        <div class="section-kicker">{h_text(tp["kicker"])}</div>\n'
+            f'        <div class="section-head">\n'
+            f'          <h2>{h_text(tp["heading"])}</h2>\n'
+            f'          <button class="copy-anchor-btn" type="button" data-anchor="#{tp["id"]}" aria-label="Copy link to {h(tp["toc_label"])}"># Link</button>\n'
+            f"        </div>\n"
+            f'        <div class="risk-box">\n'
+            f'          <div class="risk-kicker">What is at risk</div>\n'
+            f'          <p data-verbatim-risk>{render_print_inline(tp["risk"])}</p>\n'
+            f"        </div>\n"
+            f'        <h3 class="actions-heading">Realistic countermeasures</h3>\n'
+            f'        <ul class="pillar-bullets" data-verbatim-actions>\n{actions_html}\n        </ul>\n'
+            f'        <div class="everyday-note">\n'
+            f'          <p data-verbatim-note>{render_print_inline(tp["everyday_note"])}</p>\n'
+            f"        </div>\n"
+            f'        <details class="deep-links-details">\n'
+            f"          <summary>Want the exact statutory receipts and citations?</summary>\n"
+            f'          <ul class="deep-links-list">\n{rel_links_html}\n          </ul>\n'
+            f"        </details>\n"
+            f"      </section>"
+        )
+
+    source_groups_html: list[str] = []
+    for grp in pe["source_groups"]:
+        cards = []
+        for item in grp["items"]:
+            cards.append(
+                f'          <article class="source-card" data-verbatim-source>\n'
+                f'            <div class="source-card-head">\n'
+                f'              <h4>{h_text(item["name"])}</h4>\n'
+                f'              <div class="source-links">\n'
+                f'                <a href="{h(item["url"])}" rel="noopener noreferrer">{h_text(item["url_label"])}</a>\n'
+                f'                <a href="{h(item["bluesky_url"])}" rel="noopener noreferrer">Bluesky {h_text(item["bluesky_handle"])}</a>\n'
+                f"              </div>\n"
+                f"            </div>\n"
+                f'            <p class="source-funding" data-verbatim-funding>{render_print_inline(item["funding"])}</p>\n'
+                f'            <p class="source-why" data-verbatim-why>{render_print_inline(item["why"])}</p>\n'
+                f'            <p class="source-caveat" data-verbatim-caveat>{render_print_inline(item["caveat"])}</p>\n'
+                f"          </article>"
+            )
+        source_groups_html.append(
+            f'        <div id="{grp["id"]}" class="source-group">\n'
+            f'          <h3 class="source-group-title">{h_text(grp["title"])}</h3>\n'
+            f'          <div class="source-grid">\n' + "\n".join(cards) + "\n          </div>\n"
+            f"        </div>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{h_text(pe['title'])} | Reader's Companion by {h_text(data.SITE['author'])}</title>
+  <meta name="description" content="{h(pe['meta_description'])}" />
+  <link rel="canonical" href="{data.SITE['base_url']}/ai-governance/{pe['slug']}/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{h(pe['title'])} | {h(pe['code'])}" />
+  <meta property="og:description" content="{h(pe['og_description'])}" />
+  <meta property="og:url" content="{data.SITE['base_url']}/ai-governance/{pe['slug']}/" />
+  <meta property="og:image" content="{data.SITE['base_url']}/assets/{pe['og_filename']}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{h(pe['title'])} | {h(pe['code'])}" />
+  <meta name="twitter:description" content="{h(pe['og_description'])}" />
+  <meta name="twitter:image" content="{data.SITE['base_url']}/assets/{pe['og_filename']}" />
+
+{THEME_BOOT_SCRIPT}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" /></noscript>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header id="top" class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="header-crumb-group">
+          <a class="back-index-link" href="../">&larr; Series Overview</a>
+          <span class="doc-badge">{h_text(pe['code'])}</span>
+        </div>
+        <div class="utility-controls">
+          <button id="copy-page-btn" class="btn btn-compact" type="button">Copy Page Link</button>
+          <button id="theme-toggle-btn" class="btn btn-compact" type="button" aria-label="Toggle color theme">Dark Mode</button>
+        </div>
+      </div>
+
+      <h1 class="site-title">{h_text(pe['title'])}</h1>
+
+      <div class="meta-bar">
+        <span class="meta-item">Prepared by <strong>{h_text(data.SITE['author'])}</strong></span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span class="meta-item">{h_text(pe['date'])}</span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span class="meta-item">{h_text(pe['read_time'])} &middot; Plain-English Countermeasures + Independent Sources</span>
+      </div>
+
+      <div class="action-bar">
+        <a class="btn btn-primary" href="./{pe['pdf_filename']}">
+          {SVG_DOWNLOAD}
+          Download PDF ({pdf_pages} pp.)
+        </a>
+        <a class="btn" href="./{pe['md_filename']}">
+          {SVG_MD}
+          Markdown Source
+        </a>
+        <a class="btn" href="../">
+          {SVG_BOOK}
+          Full Statutory Overview
+        </a>
+        <a class="btn" href="{data.SITE['repo_url']}">
+          {SVG_GH}
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+{build_series_nav_html(pe['slug'])}
+
+  <nav class="mobile-toc" aria-label="Jump to section">
+    <details>
+      <summary>Jump to section</summary>
+      <ul>
+{chr(10).join(mobile_links)}
+      </ul>
+    </details>
+  </nav>
+
+  <div class="layout-shell">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+{chr(10).join(toc_links)}
+      </ul>
+      <a class="toc-back-top" href="#top">&uarr; Back to top</a>
+    </aside>
+
+    <main class="brief-article">
+      <section id="bluf" class="bluf-card">
+        <div class="section-head">
+          <h2>Bottom line up front</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#bluf" aria-label="Copy link to Bottom line up front"># Link</button>
+        </div>
+{bluf_ps}
+        <div class="bluf-goal">
+          <div class="goal-kicker">Core Working Rule</div>
+          <p data-verbatim>{render_print_inline(pe['bluf_goal'])}</p>
+        </div>
+      </section>
+
+{chr(10).join(topic_sections)}
+
+      <section id="independent-sources" class="brief-section">
+        <div class="section-kicker">Who To Follow</div>
+        <div class="section-head">
+          <h2>Independent sources worth following</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#independent-sources" aria-label="Copy link to Independent sources"># Link</button>
+        </div>
+{chr(10).join(source_groups_html)}
+        <div class="disclosure-box">
+          <p data-verbatim-disclosure>{render_print_inline(pe['funding_disclosure'])}</p>
+        </div>
+      </section>
+
+      <nav class="brief-pager" aria-label="Series navigation">
+        <a class="pager-card" href="../">
+          <span class="pager-eyebrow">&larr; Back</span>
+          <span class="pager-title">Series 2026-01 Executive Overview</span>
+        </a>
+        <a class="pager-card pager-card-center" href="../../">
+          <span class="pager-eyebrow">Archive</span>
+          <span class="pager-title">All Policy Briefs</span>
+        </a>
+        <a class="pager-card pager-card-next" href="../power-water/">
+          <span class="pager-eyebrow">Start Statutory Briefs &rarr;</span>
+          <span class="pager-title">01: Power, Water &amp; Air</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Series 2026-01 Reader's Companion by {h_text(data.SITE['author'])} &middot; {h_text(pe['date'])}</div>
+      <div class="footer-links">
+        <a href="../">Series Overview</a>
+        <a href="./{pe['pdf_filename']}">Download PDF</a>
+        <a href="./{pe['md_filename']}">Markdown Source</a>
+        <a href="{data.SITE['repo_url']}">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied</div>
+
+{COMMON_READER_JS}
+</body>
+</html>
+"""
+
+
+def build_root_index_html(hub_pages: int, spoke_pdf_pages: dict[str, int], comp_pages: int) -> str:
     hub = data.HUB
     redirect_map = dict(data.LEGACY_HASH_REDIRECTS)
     for k, v in data.LEGACY_TERM_REDIRECTS.items():
@@ -1749,6 +2283,10 @@ def build_root_index_html(hub_pages: int, spoke_pdf_pages: dict[str, int]) -> st
           <a class="btn btn-primary" href="./ai-governance/">
             {SVG_BOOK}
             Read Executive Overview
+          </a>
+          <a class="btn" href="./ai-governance/{data.PLAIN_ENGLISH['slug']}/">
+            {SVG_BOOK}
+            Plain-English Guide ({comp_pages} pp.)
           </a>
           <a class="btn" href="./ai-governance/{hub['pdf_filename']}">
             {SVG_DOWNLOAD}
@@ -1897,8 +2435,9 @@ def build_root_index_html(hub_pages: int, spoke_pdf_pages: dict[str, int]) -> st
 """
 
 
-def build_readme_md(hub_pages: int, spoke_pdf_pages: dict[str, int]) -> str:
+def build_readme_md(hub_pages: int, spoke_pdf_pages: dict[str, int], comp_pages: int) -> str:
     hub = data.HUB
+    pe = data.PLAIN_ENGLISH
     spoke_lines = "\n".join(
         f"{int(sp['num'])}. **[{sp['code']}: {sp['title']}](./ai-governance/{sp['slug']}/{sp['md_filename']})** "
         f"([Web]({data.SITE['base_url']}/ai-governance/{sp['slug']}/) · "
@@ -1922,6 +2461,7 @@ Six-pillar federal AI governance agenda separating open research speed from acco
 * **Executive Overview Web Edition:** {data.SITE['base_url']}/ai-governance/
 * **Executive Overview PDF ({hub_pages} pages):** [{hub['pdf_filename']}](./ai-governance/{hub['pdf_filename']})
 * **Executive Overview Markdown:** [{hub['md_filename']}](./ai-governance/{hub['md_filename']})
+* **Plain-English Reader's Companion ({pe['date']}):** [Web]({data.SITE['base_url']}/ai-governance/{pe['slug']}/) · [PDF ({comp_pages} pp.)](./ai-governance/{pe['slug']}/{pe['pdf_filename']}) · [Markdown](./ai-governance/{pe['slug']}/{pe['md_filename']})
 
 Six standalone issue briefs under the overview:
 
@@ -1930,11 +2470,11 @@ Six standalone issue briefs under the overview:
 ## Repository Structure
 
 * `index.html`: Top-level policy archive landing page keeping future non-AI topics cleanly separated from Series 2026-01.
-* `styles.css`: Shared warm Flexoki-inspired light/dark stylesheet across the index, executive overview, and all issue briefs.
+* `styles.css`: Shared warm Flexoki-inspired light/dark stylesheet across the index, executive overview, reader's companion, and all issue briefs.
 * `scripts/series_data.py` and `scripts/build_site.py`: Single-source content definitions and deterministic generator for Markdown sources, print HTML, US Letter PDFs, web readers, and Open Graph cards.
 * `scripts/verify_site.py`: Tri-format verbatim parity, `WP:AISIGNS`, PDF page-count, and headless Chromium CDP verification suite.
-* `assets/`: `1200x630` Open Graph preview cards (`og-index.png`, `og-ai-governance.png`, `og-spoke-01.png` to `og-spoke-06.png`).
-* `ai-governance/`: Flagship executive overview and six standalone `<slug>/` issue-brief subdirectories.
+* `assets/`: `1200x630` Open Graph preview cards (`og-index.png`, `og-ai-governance.png`, `og-plain-english.png`, `og-spoke-01.png` to `og-spoke-06.png`).
+* `ai-governance/`: Flagship executive overview, plain-English reader's companion, and six standalone `<slug>/` issue-brief subdirectories.
 
 ## Rebuild & Verify Locally
 
@@ -2130,15 +2670,27 @@ def main() -> int:
         spoke_pdf_pages[sp["slug"]] = pages
         print(f"[pdf] Spoke {sp['num']} ({sp['slug']}): {pages} pages ({pdf_path.stat().st_size} bytes)")
 
-    # Pass 2: Write web readers, root index, README, and 8 OG preview PNGs with exact PDF page counts
+    # Pass 1b: Plain-English Reader's Companion
+    pe = data.PLAIN_ENGLISH
+    pe_dir = AI_DIR / pe["slug"]
+    pe_dir.mkdir(parents=True, exist_ok=True)
+    (pe_dir / pe["md_filename"]).write_text(build_companion_md(), encoding="utf-8")
+    pe_br_path = pe_dir / "brief.html"
+    pe_pdf_path = pe_dir / pe["pdf_filename"]
+    pe_br_path.write_text(build_companion_print_html(), encoding="utf-8")
+    comp_pages = render_pdf(chrome, pe_br_path, pe_pdf_path)
+    print(f"[pdf] Companion ({pe['slug']}): {comp_pages} pages ({pe_pdf_path.stat().st_size} bytes)")
+
+    # Pass 2: Write web readers, root index, README, and 9 OG preview PNGs with exact PDF page counts
     (AI_DIR / "index.html").write_text(build_hub_web_html(hub_pages, spoke_pdf_pages), encoding="utf-8")
+    (pe_dir / "index.html").write_text(build_companion_web_html(comp_pages), encoding="utf-8")
     for idx, sp in enumerate(data.SPOKES):
         (AI_DIR / sp["slug"] / "index.html").write_text(
             build_spoke_web_html(sp, idx, spoke_pdf_pages[sp["slug"]]), encoding="utf-8"
         )
 
-    (REPO / "index.html").write_text(build_root_index_html(hub_pages, spoke_pdf_pages), encoding="utf-8")
-    (REPO / "README.md").write_text(build_readme_md(hub_pages, spoke_pdf_pages), encoding="utf-8")
+    (REPO / "index.html").write_text(build_root_index_html(hub_pages, spoke_pdf_pages, comp_pages), encoding="utf-8")
+    (REPO / "README.md").write_text(build_readme_md(hub_pages, spoke_pdf_pages, comp_pages), encoding="utf-8")
 
     with tempfile.TemporaryDirectory() as tmp:
         tdir = Path(tmp)
@@ -2148,10 +2700,10 @@ def main() -> int:
                 build_og_html(
                     "Michael Paulauski · Policy Archive",
                     "Policy Briefs and Working Papers",
-                    "Cited policy series formatted for staff review and public sharing: executive overview, six statutory issue briefs, printable PDFs, and glossaries.",
-                    ["Series 2026-01 AI Governance", "01 Power & Water", "02 Compute & Antitrust", "03 Civil Liberties", "04 Workers & Taxes", "05 Deepfakes", "06 Safety & Youth"],
+                    "Cited policy series formatted for staff review and public sharing: executive overview, plain-English guide, six statutory issue briefs, printable PDFs, and glossaries.",
+                    ["Series 2026-01 AI Governance", "Plain-English Guide", "01 Power & Water", "02 Compute & Antitrust", "03 Civil Liberties", "04 Workers & Taxes", "05 Deepfakes", "06 Safety & Youth"],
                     "mike10010100.github.io/policy-briefs",
-                    "Executive Overview · 6 Issue Briefs · PDFs",
+                    "Executive Overview · Plain-English Guide · 6 Briefs",
                 ),
             ),
             (
@@ -2163,6 +2715,17 @@ def main() -> int:
                     [f"{sp['num']}. {sp['nav_label']}" for sp in data.SPOKES],
                     "mike10010100.github.io/policy-briefs/ai-governance",
                     f"Executive Overview ({hub_pages} pp.) + 6 Issue Briefs",
+                ),
+            ),
+            (
+                ASSETS_DIR / pe["og_filename"],
+                build_og_html(
+                    f"{pe['code']} · Michael Paulauski · December 2026",
+                    "AI Governance in Plain English",
+                    pe["og_description"],
+                    ["Power & Capture", "Surveillance & Rights", "Voice-Clone Scams", "Schools & Critical Thinking", "Bills, Water & Kids", "Independent Sources"],
+                    f"mike10010100.github.io/policy-briefs/ai-governance/{pe['slug']}",
+                    f"Reader's Companion · {comp_pages}-Page PDF · Vetted Sources",
                 ),
             ),
         ]
@@ -2186,7 +2749,7 @@ def main() -> int:
             render_png(chrome, hfile, out_png)
             print(f"[og]  {out_png.name} ({out_png.stat().st_size} bytes)")
 
-    print("[DONE] Built 1 Hub + 6 Spokes + Root Index + README + 8 OG images.")
+    print("[DONE] Built 1 Hub + 1 Plain-English Companion + 6 Spokes + Root Index + README + 9 OG images.")
     return 0
 
 

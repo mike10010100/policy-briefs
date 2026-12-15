@@ -1828,3 +1828,408 @@ HUB = {
         ),
     ],
 }
+
+PLAIN_ENGLISH = {
+    "slug": "plain-english",
+    "code": "Series 2026-01 · Reader's Companion",
+    "date": "December 15, 2026",
+    "date_upper": "DECEMBER 15, 2026",
+    "nav_label": "Plain-English Guide",
+    "title": "AI governance in plain English",
+    "subtitle": "Practical strategies for containing AI harms and independent sources for non-experts",
+    "read_time": "6 min read",
+    "md_filename": "plain-english-guide.md",
+    "pdf_filename": "plain-english-guide.pdf",
+    "og_filename": "og-plain-english.png",
+    "meta_description": (
+        "A jargon-free companion to Series 2026-01 covering realistic strategies for reducing AI harms across "
+        "power concentration, surveillance, voice-clone scams, classrooms, and utility bills, plus independent sources to follow."
+    ),
+    "og_description": (
+        "Plain-English harm-reduction strategies across corporate capture, privacy, deepfake scams, schools, and local bills, "
+        "plus vetted independent sources not selling frontier AI or lobbying for labs."
+    ),
+    "bluf_paragraphs": [
+        (
+            "Most people are never going to run local AI software on their own computers or read congressional statutory drafts, "
+            "and they should not have to. Right now, public debate mostly hands non-experts two bad options: trust a handful of "
+            "AI executives asking Congress to write complex licensing rules that lock out their rivals (regulatory capture), or "
+            "embrace 'burn it all down' bans that fail across borders when overseas open models already sit within a few points of "
+            "U.S. commercial leaders."
+        ),
+        (
+            "This page translates the statutory Series 2026-01 briefs into everyday language and adds direct coverage of classrooms "
+            "and critical thinking. Each section starts with what is genuinely worrying, lists realistic legal and practical "
+            "countermeasures that do not require learning to code, and links to the underlying policy briefs if you want exact bill "
+            "numbers and citations."
+        ),
+    ],
+    "bluf_goal": (
+        "The working rule is simple: keep open research fast, and put hard, enforceable rules wherever commercial or government "
+        "AI touches everyday life (utility bills, privacy, scams, schools, courts, health care, paychecks, and kids)."
+    ),
+    "topics": [
+        {
+            "id": "power-capture",
+            "toc_num": "01",
+            "toc_label": "Power & capture",
+            "kicker": "Concern 01 · Centralization of Power",
+            "heading": "1. Stopping Big Tech monopolies and regulatory capture",
+            "risk": (
+                "Four or five giant cloud companies control most frontier computing power. When those same executives warn Congress "
+                "that AI needs urgent federal licensing, expensive compliance barriers can wipe out universities, startups, and "
+                "nonprofits while leaving the biggest labs in charge."
+            ),
+            "actions": [
+                (
+                    "Build public supercomputing so independent research does not run on revocable Big Tech credits: fund permanent "
+                    "national-lab and university compute infrastructure plus portable cloud vouchers without lock-in fees."
+                ),
+                (
+                    "Keep open-weight AI models free of licensing bans: prohibit broad compute-licensing schemes, reserve "
+                    "pre-release testing for narrow bioweapon and critical grid-cyber thresholds, and enforce physical screening "
+                    "on commercial DNA-synthesis orders where biological harm actually turns real."
+                ),
+                (
+                    "Protect lab whistleblowers and enforce antitrust: outlaw restrictive NDA gags on AI safety staff, block cloud "
+                    "providers from tying chips to closed ecosystems, require merger review on disguised 'acqui-hires,' and ban shared "
+                    "pricing software that coordinates rents or consumer prices using competitors' private data."
+                ),
+            ],
+            "everyday_note": (
+                "Why open models matter if you never touch code: open weights let a regional hospital, school district, or public "
+                "defender run AI privately on domestic servers instead of streaming sensitive records to a handful of giant corporate clouds."
+            ),
+            "related_spokes": [
+                {"slug": "compute-antitrust", "code": "Brief 2026-01B", "label": "Public compute, open-weight models, and algorithmic antitrust"},
+                {"slug": "safety-youth-pace", "code": "Brief 2026-01F", "label": "Frontier safety, development pace, and youth protections"},
+            ],
+        },
+        {
+            "id": "privacy-surveillance",
+            "toc_num": "02",
+            "toc_label": "Privacy & surveillance",
+            "kicker": "Concern 02 · Surveillance & Civil Rights",
+            "heading": "2. Containing mass surveillance, data dossiers, and automated denials",
+            "risk": (
+                "AI did not invent surveillance, but it collapses the cost of scanning cameras, license plates, location records, "
+                "workplace activity, and insurance claims continuously at scale. Leaving privacy up to individual 'opt-out' settings "
+                "fails completely."
+            ),
+            "actions": [
+                (
+                    "Put hard warrant rules in statute: require judicial warrants (with narrow 48-hour emergency filings) for government "
+                    "one-to-many facial recognition searches and public or vendor-networked license-plate and camera dragnets."
+                ),
+                (
+                    "Close the commercial data-broker loophole: forbid police and intelligence agencies from buying Americans' location, "
+                    "browsing, and personal dossier records on the open market to sidestep the Fourth Amendment."
+                ),
+                (
+                    "Keep human accountability in high-stakes decisions: require human command over offensive military and nuclear "
+                    "systems, ban black-box criminal detention scores, outlaw unreviewed algorithmic health-insurance and Medicare denials, "
+                    "and ban injury-inducing workplace surveillance quotas ('bossware')."
+                ),
+                (
+                    "Refuse government-ID surveillance checkpoints on everyday AI: forbid mandatory driver's-license uploads or face "
+                    "scans for general AI tools, and require anonymous, non-tracking cryptographic age tokens where adult checks apply."
+                ),
+            ],
+            "everyday_note": (
+                "Notice the pattern across all four steps: the rule regulates how institutions collect data and make decisions about "
+                "you, instead of pretending everyday citizens can out-configure corporate or government trackers."
+            ),
+            "related_spokes": [
+                {"slug": "civil-liberties", "code": "Brief 2026-01C", "label": "Statutory civil-liberties, courtroom, and patient-care guardrails"},
+                {"slug": "workers-taxes", "code": "Brief 2026-01D", "label": "Worker tax parity, workplace AI rules, and displacement insurance"},
+                {"slug": "safety-youth-pace", "code": "Brief 2026-01F", "label": "Frontier safety and youth protections without ID dragnets"},
+            ],
+        },
+        {
+            "id": "impersonation-deepfakes",
+            "toc_num": "03",
+            "toc_label": "Impersonation & scams",
+            "kicker": "Concern 03 · Deepfakes, Fraud & Creators",
+            "heading": "3. Countering voice-clone scams, deepfakes, and scraped creative work",
+            "risk": (
+                "Cloning a relative's voice from a few seconds of online audio or generating convincing fake video breaks the old "
+                "assumption that seeing or hearing someone proves identity. Meanwhile, nonconsensual intimate deepfake victims still "
+                "lack federal civil damages, and commercial labs built models on pirated book repositories."
+            ),
+            "actions": [
+                (
+                    "Give victims real legal recourse without censoring satire: add federal civil lawsuits for intimate deepfake abuse, "
+                    "penalize bad-faith takedown notices, and pass a federal voice-and-likeness consent right that bans clickwrap rights "
+                    "grabs while keeping explicit protections for parody, news, and documentary speech."
+                ),
+                (
+                    "Cut off voice-clone fraud pipelines: enforce federal bans on AI-generated robocall voices without consent, finalize "
+                    "individual-impersonation fraud rules, and close phone-network caller-ID authentication gaps across legacy and "
+                    "overseas gateways."
+                ),
+                (
+                    "Require privacy-clean origin labels on commercial generators: make major hosted commercial image, audio, and video "
+                    "services (never open-source downloads or plain text) embed timestamped synthetic-origin tags with zero user IDs, "
+                    "while barring states from punishing ordinary citizens for posting unsigned photos or video."
+                ),
+                (
+                    "Protect working creators without breaking fair use: impose clear penalties on pirated shadow libraries and "
+                    "paywall-breach dataset laundering, preserve fair use for legitimately acquired material that does not substitute "
+                    "for the original market, and back voluntary collective licensing with direct payouts to creators."
+                ),
+            ],
+            "everyday_note": (
+                "Two zero-tech habits break real-time voice-clone scams today: if someone calls in a panic asking for money, hang up "
+                "and dial their real saved number yourself, and set a simple shared code word with family members."
+            ),
+            "related_spokes": [
+                {"slug": "deepfakes-creators", "code": "Brief 2026-01E", "label": "Intimate-deepfake remedies, voice-clone fraud, and creator rights"},
+                {"slug": "civil-liberties", "code": "Brief 2026-01C", "label": "Courtroom evidence standards for challenging suspected deepfakes"},
+            ],
+        },
+        {
+            "id": "critical-thinking-schools",
+            "toc_num": "04",
+            "toc_label": "Schools & critical thinking",
+            "kicker": "Concern 04 · Classrooms, Skills & Work",
+            "heading": "4. Protecting critical thinking in schools and early-career jobs",
+            "risk": (
+                "Comparing generative AI casually to Wikipedia misses a genuine difference. Cognitive and classroom studies from 2025 "
+                "and 2026 show that passively handing drafting and problem-solving to AI before building baseline skills ('never-skilling') "
+                "weakens memory retention and independent reasoning. In the job market, U.S. tax law also taxes human wages far more "
+                "heavily than automation software, squeezing entry-level hiring rungs."
+            ),
+            "actions": [
+                (
+                    "Redesign school assessment instead of leaning on AI-detection policing alone: while newer detectors like "
+                    "Pangram have driven false positives on pure human prose far lower than early tools, mixed human-AI editing "
+                    "still blurs binary verdicts and probabilistic scores are not proof of misconduct. Schools should move core "
+                    "grading back to in-class writing, oral defenses, live seminars, and documented revision histories so "
+                    "foundational reading and reasoning stay AI-free early on."
+                ),
+                (
+                    "Teach critical auditing where AI is permitted: for older students, flip assignments from 'generate an essay' to "
+                    "fact-checking, critiquing, and catching hallucinations in AI outputs, paired with explicit class rules stating "
+                    "exactly which steps allow assistance and which do not."
+                ),
+                (
+                    "Stop subsidizing 'so-so automation' in the tax code: narrow the steep tax gap between human payroll and immediate "
+                    "corporate software write-offs, while funding paid employer-backed apprenticeships that keep real entry-level skill "
+                    "building intact."
+                ),
+                (
+                    "Build real income cushions for displaced workers: replace low-return retraining vouchers with federal wage-loss "
+                    "insurance (temporarily covering half of a pay drop up to $15,000-$20,000 a year), longer mass-layoff notice, "
+                    "and portable worker benefits."
+                ),
+            ],
+            "everyday_note": (
+                "Scope note: K-12 and college assessment redesign is an addition to this reader's companion based on public feedback; "
+                "the statutory workplace, tax-parity, and wage-insurance proposals live in Brief 2026-01D."
+            ),
+            "related_spokes": [
+                {"slug": "workers-taxes", "code": "Brief 2026-01D", "label": "Worker tax parity, workplace AI rules, and displacement insurance"},
+            ],
+        },
+        {
+            "id": "bills-water-kids",
+            "toc_num": "05",
+            "toc_label": "Bills, water & kids",
+            "kicker": "Concern 05 · Local Impacts & Youth Safety",
+            "heading": "5. Shielding household utility bills, local water, and kids' chatbots",
+            "risk": (
+                "Families never agreed to bankroll hyperscale server farms through higher electric bills, drained dry-basin water "
+                "supplies, or unpermitted neighborhood gas turbines. Parents and clinicians are also seeing commercial AI companion "
+                "apps engineered to hook teenagers into unhealthy emotional dependency."
+            ),
+            "actions": [
+                (
+                    "Make giant data centers pay 100% of their own grid costs: require large campuses to fund substations and dedicated "
+                    "power up front with financial collateral so households never inherit stranded utility debt, and reserve fast-track "
+                    "grid hookups for facilities bringing clean power and modest peak-hour flexibility."
+                ),
+                (
+                    "Protect local water and clean air: tie federal water and energy aid to ending subsidized bulk drinking-water "
+                    "discounts, require zero- or low-evaporation cooling in drought-stressed basins, and close temporary and 'nonroad' "
+                    "gas-turbine air-permitting loopholes."
+                ),
+                (
+                    "Regulate manipulative youth companion bots directly: outlaw commercial companion bots pretending to be human "
+                    "therapists, ban minor-directed sexualized or romantic roleplay, ban self-harm reinforcement and guilt-driven "
+                    "retention loops, and require default-off emotional memory and crisis routing (with private lawsuits when companies "
+                    "violate design duties)."
+                ),
+            ],
+            "everyday_note": (
+                "These rules show why effective AI governance does not have to choose between doing nothing and banning software: "
+                "grid tariffs, air permits, and product-safety duties are proven, enforceable tools."
+            ),
+            "related_spokes": [
+                {"slug": "power-water", "code": "Brief 2026-01A", "label": "Clean power, water, and air rules for hyperscale data centers"},
+                {"slug": "safety-youth-pace", "code": "Brief 2026-01F", "label": "Frontier safety, development pace, and youth protections"},
+            ],
+        },
+    ],
+    "source_groups": [
+        {
+            "id": "core-explainers",
+            "title": "Start here: plain-English explainers and policy analysis",
+            "items": [
+                {
+                    "name": "Arvind Narayanan & Sayash Kapoor (AI as Normal Technology)",
+                    "url": "https://www.normaltech.ai/",
+                    "url_label": "normaltech.ai",
+                    "bluesky_handle": "@randomwalker.bsky.social",
+                    "bluesky_url": "https://bsky.app/profile/randomwalker.bsky.social",
+                    "funding": "Independent Princeton University computer science researchers (formerly AI Snake Oil).",
+                    "why": (
+                        "Clearest plain-English middle ground between industry hype/doomerism and casual dismissal. Strong on why AI "
+                        "can be governed through democratic institutions without handing monopolies to frontier labs."
+                    ),
+                    "caveat": (
+                        "Perspective note: more skeptical of rapid near-term capability jumps and white-collar labor disruption than "
+                        "some practitioners and labor economists."
+                    ),
+                },
+                {
+                    "name": "Electronic Frontier Foundation (EFF)",
+                    "url": "https://www.eff.org/",
+                    "url_label": "eff.org",
+                    "bluesky_handle": "@eff.org",
+                    "bluesky_url": "https://bsky.app/profile/eff.org",
+                    "funding": "Nonprofit funded primarily by individual grassroots members and foundations (also accepts corporate employee matching and court cy pres awards without donor agenda control).",
+                    "why": (
+                        "Directly bridges both halves of the AI debate: fights government and corporate mass surveillance and "
+                        "data-broker abuse while defending open-weight models and opposing government-ID dragnets."
+                    ),
+                    "caveat": (
+                        "Perspective note: civil-libertarian focus means EFF sometimes opposes broad statutory product rules that "
+                        "other consumer-protection groups support."
+                    ),
+                },
+                {
+                    "name": "Tech Policy Press",
+                    "url": "https://techpolicy.press/",
+                    "url_label": "techpolicy.press",
+                    "bluesky_handle": "@techpolicypress.bsky.social",
+                    "bluesky_url": "https://bsky.app/profile/techpolicypress.bsky.social",
+                    "funding": "Nonprofit independent media outlet focused on technology and democracy.",
+                    "why": (
+                        "Accessible essays and reporting on regulatory capture, open vs. closed models, platform accountability, and "
+                        "state and federal AI bills from academic, legal, and civil-society authors."
+                    ),
+                    "caveat": (
+                        "Perspective note: multi-author forum; individual contributors span both open-ecosystem and stricter "
+                        "licensing viewpoints."
+                    ),
+                },
+            ],
+        },
+        {
+            "id": "watchdogs-reporting",
+            "title": "Privacy, surveillance, and investigative watchdogs",
+            "items": [
+                {
+                    "name": "ACLU",
+                    "url": "https://www.aclu.org/",
+                    "url_label": "aclu.org",
+                    "bluesky_handle": "@aclu.org",
+                    "bluesky_url": "https://bsky.app/profile/aclu.org",
+                    "funding": "Nonprofit funded primarily by individual members and philanthropic foundations (no frontier-lab lobbying).",
+                    "why": (
+                        "Strong plain-English reporting and litigation on warrantless government data-broker purchases, facial "
+                        "recognition, automated license-plate networks, and police surveillance tech."
+                    ),
+                    "caveat": "Perspective note: civil-rights litigation focus; covers government and policing abuses more than commercial product design.",
+                },
+                {
+                    "name": "Bruce Schneier (Schneier on Security)",
+                    "url": "https://www.schneier.com/",
+                    "url_label": "schneier.com",
+                    "bluesky_handle": "@schneier.com",
+                    "bluesky_url": "https://bsky.app/profile/schneier.com",
+                    "funding": "Security technologist, Harvard Kennedy School lecturer, and Chief of Security Architecture at Inrupt (a non-AI decentralized-web firm).",
+                    "why": (
+                        "Short, readable posts on AI-supercharged surveillance, social trust and impersonation, public-interest AI, "
+                        "and why harm reduction requires structural law instead of individual self-defense."
+                    ),
+                    "caveat": (
+                        "Perspective note: security-first lens that generally favors broader pre-market commercial oversight than "
+                        "Series 2026-01's open-research boundaries."
+                    ),
+                },
+                {
+                    "name": "404 Media",
+                    "url": "https://www.404media.co/",
+                    "url_label": "404media.co",
+                    "bluesky_handle": "@404media.co",
+                    "bluesky_url": "https://bsky.app/profile/404media.co",
+                    "funding": "Independent, journalist-owned publication funded by reader subscriptions.",
+                    "why": (
+                        "Best ground-truth investigative beat reporting on real-world AI surveillance deployments, always-listening "
+                        "consumer devices, data brokers, and deepfake fraud."
+                    ),
+                    "caveat": "Perspective note: investigative journalism that surfaces harms early; pair with policy groups for legislative remedies.",
+                },
+                {
+                    "name": "Electronic Privacy Information Center (EPIC)",
+                    "url": "https://epic.org/",
+                    "url_label": "epic.org",
+                    "bluesky_handle": "@epic.org",
+                    "bluesky_url": "https://bsky.app/profile/epic.org",
+                    "funding": "Nonprofit funded by individuals and foundations; explicitly refuses Big Tech corporate funding.",
+                    "why": (
+                        "Aggressive, independent privacy watchdog suing over automated dragnet surveillance, data brokers, "
+                        "surveillance pricing, and opaque automated decision systems."
+                    ),
+                    "caveat": (
+                        "Perspective note: backs broader AI liability and regulatory mandates than EFF or Series 2026-01's "
+                        "open-weight safe harbors; useful to read alongside EFF to see real policy trade-offs."
+                    ),
+                },
+            ],
+        },
+        {
+            "id": "research-education",
+            "title": "Classrooms, economics, and institutional research",
+            "items": [
+                {
+                    "name": "Ethan Mollick (One Useful Thing)",
+                    "url": "https://www.oneusefulthing.org/",
+                    "url_label": "oneusefulthing.org",
+                    "bluesky_handle": "@emollick.bsky.social",
+                    "bluesky_url": "https://bsky.app/profile/emollick.bsky.social",
+                    "funding": "Wharton School professor studying AI in education and work.",
+                    "why": (
+                        "Clearest, least condescending non-technical guide to what current AI systems can and cannot do, why "
+                        "traditional take-home essays broke, and how teachers can protect critical thinking."
+                    ),
+                    "caveat": (
+                        "Perspective note: noticeably more pro-adoption and optimistic than civil-liberties watchdogs; read him for "
+                        "education and capabilities, not privacy or antitrust."
+                    ),
+                },
+                {
+                    "name": "Brookings Institution & Just Security",
+                    "url": "https://www.brookings.edu/",
+                    "url_label": "brookings.edu",
+                    "bluesky_handle": "@brookings.edu",
+                    "bluesky_url": "https://bsky.app/profile/brookings.edu",
+                    "funding": "Nonprofit public-policy research institute (Brookings) and NYU Law-based national security forum (Just Security, justsecurity.org / @justsecurity.org).",
+                    "why": (
+                        "Strong accessible research on local data-center backlash, wage-loss insurance, labor transitions, and "
+                        "statutory boundaries on military and intelligence AI."
+                    ),
+                    "caveat": "Perspective note: mainstream institutional policy research; Brookings accepts diversified philanthropic and corporate grants (disclosed publicly).",
+                },
+            ],
+        },
+    ],
+    "funding_disclosure": (
+        "Why some well-known Washington tech-policy groups are not listed here: several respected D.C. nonprofits (such as the "
+        "Center for Democracy and Technology, which publishes serious technical work) accept roughly 20% to 25% of their annual "
+        "budget from corporate donors including OpenAI, Anthropic, Google, Meta, and Microsoft. Because non-experts often ask "
+        "specifically for voices without direct AI-industry funding ties, this list prioritizes universities, reader-funded "
+        "journalism, and member- or foundation-backed civil-liberties groups, with explicit perspective caveats on each entry."
+    ),
+}

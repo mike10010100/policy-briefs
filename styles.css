@@ -1559,3 +1559,237 @@ a {
     padding: 9px 18px;
   }
 }
+
+/* =========================================================
+   Plain-English Reader's Companion Components
+   ========================================================= */
+
+.risk-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 13px 16px;
+  margin: 0 0 18px 0;
+}
+
+.risk-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.risk-box p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.actions-heading {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px 0;
+}
+
+.everyday-note {
+  background: var(--goal-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--bluf-border);
+  border-radius: 7px;
+  padding: 12px 15px;
+  margin: 16px 0 14px 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--text);
+}
+
+.everyday-note p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.deep-links-details {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  padding: 10px 14px;
+  margin-top: 12px;
+}
+
+.deep-links-details summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-link);
+  list-style: disclosure-closed;
+}
+
+.deep-links-details[open] summary {
+  list-style: disclosure-open;
+  margin-bottom: 10px;
+}
+
+.deep-links-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.deep-links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.deep-links-list li {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.deep-links-list a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.deep-links-list a:hover,
+.deep-links-list a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.deep-link-code {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.source-group {
+  margin-bottom: 28px;
+}
+
+.source-group:last-of-type {
+  margin-bottom: 20px;
+}
+
+.source-group-title {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin: 0 0 14px 0;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 16px 17px;
+  box-shadow: var(--shadow-sm);
+}
+
+.source-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.source-card h4 {
+  font-family: 'Source Serif 4', 'Noto Serif', Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.source-links a {
+  text-decoration: none;
+}
+
+.source-links a:hover,
+.source-links a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.source-funding {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.source-why {
+  font-size: 0.91rem;
+  line-height: 1.56;
+  color: var(--text);
+  margin: 0;
+}
+
+.source-caveat {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin: auto 0 0 0;
+}
+
+.disclosure-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 17px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.disclosure-box p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .source-grid {
+    grid-template-columns: 1fr;
+  }
+}
