@@ -1930,8 +1930,8 @@ PLAIN_ENGLISH = {
                 ),
                 (
                     "Keep human accountability in high-stakes decisions: require human command over offensive military and nuclear "
-                    "systems, require explainable human findings in federal sentencing while tying federal state-policing grants "
-                    "(Byrne JAG) to barring black-box detention scores, outlaw algorithmic health-insurance and Medicare denials made "
+                    "systems, require explainable human findings in federal sentencing while tying federal policing grants to "
+                    "barring black-box state detention scores, outlaw algorithmic health-insurance and Medicare denials made "
                     "without individualized clinician review, and ban injury-inducing workplace surveillance quotas ('bossware')."
                 ),
                 (
@@ -2028,10 +2028,10 @@ PLAIN_ENGLISH = {
                     "exactly which steps allow assistance and which do not."
                 ),
                 (
-                    "Stop subsidizing 'so-so automation' in the tax code: taper 100% first-year bonus depreciation on automation "
-                    "equipment and purchased software (preserving domestic R&D expensing, while recognizing cloud AI subscriptions are "
-                    "ordinary operating expenses like wages) to help fund a FICA payroll-tax credit for human workers, and shift "
-                    "workforce dollars into paid employer-backed apprenticeships that keep real entry-level skill building intact."
+                    "Stop subsidizing 'so-so automation' in the tax code: phase down 100% first-year tax write-offs on automation "
+                    "equipment and purchased software to help fund a payroll-tax credit for hiring and keeping human workers (while "
+                    "leaving ordinary research deductions and cloud-service expenses untouched), and shift workforce dollars into "
+                    "paid employer-backed apprenticeships that keep real entry-level skill building intact."
                 ),
                 (
                     "Strengthen worker bargaining and build real income cushions: ban forced arbitration on workplace AI claims, "
@@ -2062,9 +2062,9 @@ PLAIN_ENGLISH = {
             "actions": [
                 (
                     "Make giant data centers pay 100% of their own grid costs: require large campuses to post upfront collateral for "
-                    "substations, transmission upgrades, and net-additive power generation so they neither strand households with "
-                    "utility debt nor bid up regional wholesale capacity auctions, and reserve fast-track grid hookups for facilities "
-                    "bringing clean power and verified non-fossil peak curtailment."
+                    "substations, transmission upgrades, and new power supply so they neither strand households with utility debt "
+                    "nor drive up regional wholesale power prices, and reserve fast-track grid hookups for facilities that bring "
+                    "clean power and agree to verified peak-hour power cutbacks without diesel or gas backup."
                 ),
                 (
                     "Protect local water and clean air: tie federal water and energy aid to ending subsidized bulk drinking-water "
