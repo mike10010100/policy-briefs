@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reader's Companion - AI governance in plain English</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.46in 0.6in 0.54in 0.6in;
+      @bottom-left {
+        content: "SERIES 2026-01 PLAIN-ENGLISH GUIDE  |  MICHAEL PAULAUSKI  |  DECEMBER 15, 2026";
+        font-family: 'Liberation Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        letter-spacing: 0.03em;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Liberation Sans', sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
+      font-size: 9.1pt;
+      line-height: 1.34;
+      color: #111827;
+      background: #ffffff;
+    }
+    .header-block {
+      border-top: 2.5pt solid #0f172a;
+      border-bottom: 0.75pt solid #cbd5e1;
+      padding: 6pt 0 5pt 0;
+      margin-bottom: 7pt;
+    }
+    .doc-label {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin: 0 0 4pt 0;
+    }
+    .meta-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.28;
+      color: #1e293b;
+    }
+    .meta-table td { padding: 0.8pt 0; vertical-align: top; }
+    .meta-label { width: 88pt; font-weight: 700; color: #334155; }
+    .bluf-box {
+      background: #f8fafc;
+      border-left: 3pt solid #1e3a5f;
+      padding: 6.5pt 10pt;
+      margin: 0 0 8pt 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bluf-box h3 { margin: 0 0 3pt 0; color: #1e3a5f; }
+    .bluf-box p:last-child { margin-bottom: 0; }
+    .topic-block {
+      margin-bottom: 7pt;
+    }
+    h3 {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 8pt 0 3pt 0;
+      line-height: 1.22;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .topic-block h3 { margin-top: 0; }
+    h4 {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e3a5f;
+      margin: 6pt 0 3pt 0;
+      border-bottom: 0.6pt solid #cbd5e1;
+      padding-bottom: 1.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 3.5pt 0; orphans: 3; widows: 3; text-align: left; }
+    .risk-line {
+      background: #f8fafc;
+      padding: 3.5pt 6pt;
+      border-left: 2pt solid #94a3b8;
+      margin-bottom: 4pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    ul.action-bullets {
+      margin: 0 0 4pt 0;
+      padding-left: 13pt;
+    }
+    ul.action-bullets li { margin-bottom: 2pt; }
+    ul.action-bullets li:last-child { margin-bottom: 0; }
+    .note-line {
+      font-size: 8.55pt;
+      color: #1e293b;
+      margin-bottom: 2.5pt;
+    }
+    .deep-link-line {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 7.8pt;
+      color: #475569;
+      margin: 0;
+    }
+    .sources-section { margin-top: 9pt; }
+    .source-print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5.5pt 9pt;
+    }
+    .source-print-item {
+      border-top: 1pt solid #cbd5e1;
+      padding-top: 3pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .source-print-name {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.5pt;
+    }
+    .source-print-meta {
+      font-weight: 400;
+      color: #475569;
+      font-size: 7.6pt;
+    }
+    .source-print-funding {
+      font-family: 'Liberation Sans', sans-serif;
+      font-size: 7.5pt;
+      color: #475569;
+      margin-bottom: 2pt;
+    }
+    .source-print-why {
+      font-size: 8.15pt;
+      line-height: 1.28;
+      margin-bottom: 2pt;
+    }
+    .source-print-caveat {
+      font-size: 7.65pt;
+      line-height: 1.25;
+      color: #475569;
+      margin: 0;
+    }
+    .disclosure-print {
+      margin-top: 7pt;
+      padding-top: 5pt;
+      border-top: 0.75pt solid #cbd5e1;
+      font-size: 8pt;
+      line-height: 1.29;
+      color: #334155;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+  <header class="header-block">
+    <div class="doc-label">Reader's Companion Guide</div>
+    <table class="meta-table">
+      <tr><td class="meta-label">Series:</td><td>Series 2026-01 · Reader's Companion</td></tr>
+      <tr><td class="meta-label">Prepared by:</td><td>Michael Paulauski</td></tr>
+      <tr><td class="meta-label">Date:</td><td>December 15, 2026</td></tr>
+      <tr><td class="meta-label">Subject:</td><td>Practical strategies for containing AI harms and independent sources for non-experts</td></tr>
+    </table>
+  </header>
+
+  <section class="bluf-box">
+    <h3>Bottom line up front</h3>
+      <p>Most people are never going to run local AI software on their own computers or read congressional statutory drafts, and they should not have to. Right now, public debate mostly hands non-experts two bad options: trust a handful of AI executives asking Congress to write complex licensing rules that lock out their rivals (regulatory capture), or embrace 'burn it all down' bans that fail across borders when overseas open models already sit within a few points of U.S. commercial leaders.</p>
+      <p>This page translates the statutory Series 2026-01 briefs into everyday language and adds direct coverage of classrooms and critical thinking. Each section starts with what is genuinely worrying, lists realistic legal and practical countermeasures that do not require learning to code, and links to the underlying policy briefs if you want exact bill numbers and citations.</p>
+      <p>The working rule is simple: keep open research fast, and put hard, enforceable rules wherever commercial or government AI touches everyday life (utility bills, privacy, scams, schools, courts, health care, paychecks, and kids).</p>
+  </section>
+
+    <section class="topic-block">
+      <h3>1. Stopping Big Tech monopolies and regulatory capture</h3>
+      <p class="risk-line"><strong>What is at risk:</strong> Four or five giant cloud companies control most frontier computing power. When those same executives warn Congress that AI needs urgent federal licensing, expensive compliance barriers can wipe out universities, startups, and nonprofits while leaving the biggest labs in charge.</p>
+      <ul class="action-bullets">
+        <li>Build public supercomputing so independent research does not run on revocable Big Tech credits: fund permanent national-lab and university compute infrastructure plus portable cloud vouchers without lock-in fees.</li>
+        <li>Keep open-weight AI models free of licensing bans: prohibit broad compute-licensing schemes, reserve pre-release testing for narrow bioweapon and critical grid-cyber thresholds, and enforce physical screening on commercial DNA-synthesis orders where biological harm actually turns real.</li>
+        <li>Protect lab whistleblowers and enforce antitrust: outlaw restrictive NDA gags on AI safety staff, block cloud providers from tying chips to closed ecosystems, require merger review on disguised 'acqui-hires,' and ban shared pricing software that coordinates rents or consumer prices using competitors' private data.</li>
+      </ul>
+      <p class="note-line">Why open models matter if you never touch code: open weights let a regional hospital, school district, or public defender run AI privately on domestic servers instead of streaming sensitive records to a handful of giant corporate clouds.</p>
+      <p class="deep-link-line">Underlying statutory brief(s): Brief 2026-01B (compute-antitrust); Brief 2026-01F (safety-youth-pace)</p>
+    </section>
+    <section class="topic-block">
+      <h3>2. Containing mass surveillance, data dossiers, and automated denials</h3>
+      <p class="risk-line"><strong>What is at risk:</strong> AI did not invent surveillance, but it collapses the cost of scanning cameras, license plates, location records, workplace activity, and insurance claims continuously at scale. Leaving privacy up to individual 'opt-out' settings fails completely.</p>
+      <ul class="action-bullets">
+        <li>Put hard warrant rules in statute: require judicial warrants (with narrow 48-hour emergency filings) for government one-to-many facial recognition searches and public or vendor-networked license-plate and camera dragnets.</li>
+        <li>Close the commercial data-broker loophole: forbid police and intelligence agencies from buying Americans' location, browsing, and personal dossier records on the open market to sidestep the Fourth Amendment.</li>
+        <li>Keep human accountability in high-stakes decisions: require human command over offensive military and nuclear systems, ban black-box criminal detention scores, outlaw unreviewed algorithmic health-insurance and Medicare denials, and ban injury-inducing workplace surveillance quotas ('bossware').</li>
+        <li>Refuse government-ID surveillance checkpoints on everyday AI: forbid mandatory driver's-license uploads or face scans for general AI tools, and require anonymous, non-tracking cryptographic age tokens where adult checks apply.</li>
+      </ul>
+      <p class="note-line">Notice the pattern across all four steps: the rule regulates how institutions collect data and make decisions about you, instead of pretending everyday citizens can out-configure corporate or government trackers.</p>
+      <p class="deep-link-line">Underlying statutory brief(s): Brief 2026-01C (civil-liberties); Brief 2026-01D (workers-taxes); Brief 2026-01F (safety-youth-pace)</p>
+    </section>
+    <section class="topic-block">
+      <h3>3. Countering voice-clone scams, deepfakes, and scraped creative work</h3>
+      <p class="risk-line"><strong>What is at risk:</strong> Cloning a relative's voice from a few seconds of online audio or generating convincing fake video breaks the old assumption that seeing or hearing someone proves identity. Meanwhile, nonconsensual intimate deepfake victims still lack federal civil damages, and commercial labs built models on pirated book repositories.</p>
+      <ul class="action-bullets">
+        <li>Give victims real legal recourse without censoring satire: add federal civil lawsuits for intimate deepfake abuse, penalize bad-faith takedown notices, and pass a federal voice-and-likeness consent right that bans clickwrap rights grabs while keeping explicit protections for parody, news, and documentary speech.</li>
+        <li>Cut off voice-clone fraud pipelines: enforce federal bans on AI-generated robocall voices without consent, finalize individual-impersonation fraud rules, and close phone-network caller-ID authentication gaps across legacy and overseas gateways.</li>
+        <li>Require privacy-clean origin labels on commercial generators: make major hosted commercial image, audio, and video services (never open-source downloads or plain text) embed timestamped synthetic-origin tags with zero user IDs, while barring states from punishing ordinary citizens for posting unsigned photos or video.</li>
+        <li>Protect working creators without breaking fair use: impose clear penalties on pirated shadow libraries and paywall-breach dataset laundering, preserve fair use for legitimately acquired material that does not substitute for the original market, and back voluntary collective licensing with direct payouts to creators.</li>
+      </ul>
+      <p class="note-line">Two zero-tech habits break real-time voice-clone scams today: if someone calls in a panic asking for money, hang up and dial their real saved number yourself, and set a simple shared code word with family members.</p>
+      <p class="deep-link-line">Underlying statutory brief(s): Brief 2026-01E (deepfakes-creators); Brief 2026-01C (civil-liberties)</p>
+    </section>
+    <section class="topic-block">
+      <h3>4. Protecting critical thinking in schools and early-career jobs</h3>
+      <p class="risk-line"><strong>What is at risk:</strong> Comparing generative AI casually to Wikipedia misses a genuine difference. Cognitive and classroom studies from 2025 and 2026 show that passively handing drafting and problem-solving to AI before building baseline skills ('never-skilling') weakens memory retention and independent reasoning. In the job market, U.S. tax law also taxes human wages far more heavily than automation software, squeezing entry-level hiring rungs.</p>
+      <ul class="action-bullets">
+        <li>Redesign school assessment instead of leaning on AI-detection policing alone: while newer detectors like Pangram have driven false positives on pure human prose far lower than early tools, mixed human-AI editing still blurs binary verdicts and probabilistic scores are not proof of misconduct. Schools should move core grading back to in-class writing, oral defenses, live seminars, and documented revision histories so foundational reading and reasoning stay AI-free early on.</li>
+        <li>Teach critical auditing where AI is permitted: for older students, flip assignments from 'generate an essay' to fact-checking, critiquing, and catching hallucinations in AI outputs, paired with explicit class rules stating exactly which steps allow assistance and which do not.</li>
+        <li>Stop subsidizing 'so-so automation' in the tax code: narrow the steep tax gap between human payroll and immediate corporate software write-offs, while funding paid employer-backed apprenticeships that keep real entry-level skill building intact.</li>
+        <li>Build real income cushions for displaced workers: replace low-return retraining vouchers with federal wage-loss insurance (temporarily covering half of a pay drop up to $15,000-$20,000 a year), longer mass-layoff notice, and portable worker benefits.</li>
+      </ul>
+      <p class="note-line">Scope note: K-12 and college assessment redesign is an addition to this reader's companion based on public feedback; the statutory workplace, tax-parity, and wage-insurance proposals live in Brief 2026-01D.</p>
+      <p class="deep-link-line">Underlying statutory brief(s): Brief 2026-01D (workers-taxes)</p>
+    </section>
+    <section class="topic-block">
+      <h3>5. Shielding household utility bills, local water, and kids' chatbots</h3>
+      <p class="risk-line"><strong>What is at risk:</strong> Families never agreed to bankroll hyperscale server farms through higher electric bills, drained dry-basin water supplies, or unpermitted neighborhood gas turbines. Parents and clinicians are also seeing commercial AI companion apps engineered to hook teenagers into unhealthy emotional dependency.</p>
+      <ul class="action-bullets">
+        <li>Make giant data centers pay 100% of their own grid costs: require large campuses to fund substations and dedicated power up front with financial collateral so households never inherit stranded utility debt, and reserve fast-track grid hookups for facilities bringing clean power and modest peak-hour flexibility.</li>
+        <li>Protect local water and clean air: tie federal water and energy aid to ending subsidized bulk drinking-water discounts, require zero- or low-evaporation cooling in drought-stressed basins, and close temporary and 'nonroad' gas-turbine air-permitting loopholes.</li>
+        <li>Regulate manipulative youth companion bots directly: outlaw commercial companion bots pretending to be human therapists, ban minor-directed sexualized or romantic roleplay, ban self-harm reinforcement and guilt-driven retention loops, and require default-off emotional memory and crisis routing (with private lawsuits when companies violate design duties).</li>
+      </ul>
+      <p class="note-line">These rules show why effective AI governance does not have to choose between doing nothing and banning software: grid tariffs, air permits, and product-safety duties are proven, enforceable tools.</p>
+      <p class="deep-link-line">Underlying statutory brief(s): Brief 2026-01A (power-water); Brief 2026-01F (safety-youth-pace)</p>
+    </section>
+
+  <section class="sources-section">
+    <h3>Independent sources worth following</h3>
+      <div class="source-print-group">
+        <h4>Start here: plain-English explainers and policy analysis</h4>
+        <div class="source-print-grid">
+        <div class="source-print-item">
+          <div class="source-print-name">Arvind Narayanan &amp; Sayash Kapoor (AI as Normal Technology) <span class="source-print-meta">(normaltech.ai &middot; @randomwalker.bsky.social)</span></div>
+          <p class="source-print-funding">Independent Princeton University computer science researchers (formerly AI Snake Oil).</p>
+          <p class="source-print-why">Clearest plain-English middle ground between industry hype/doomerism and casual dismissal. Strong on why AI can be governed through democratic institutions without handing monopolies to frontier labs.</p>
+          <p class="source-print-caveat">Perspective note: more skeptical of rapid near-term capability jumps and white-collar labor disruption than some practitioners and labor economists.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">Electronic Frontier Foundation (EFF) <span class="source-print-meta">(eff.org &middot; @eff.org)</span></div>
+          <p class="source-print-funding">Nonprofit funded primarily by individual grassroots members and foundations (also accepts corporate employee matching and court cy pres awards without donor agenda control).</p>
+          <p class="source-print-why">Directly bridges both halves of the AI debate: fights government and corporate mass surveillance and data-broker abuse while defending open-weight models and opposing government-ID dragnets.</p>
+          <p class="source-print-caveat">Perspective note: civil-libertarian focus means EFF sometimes opposes broad statutory product rules that other consumer-protection groups support.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">Tech Policy Press <span class="source-print-meta">(techpolicy.press &middot; @techpolicypress.bsky.social)</span></div>
+          <p class="source-print-funding">Nonprofit independent media outlet focused on technology and democracy.</p>
+          <p class="source-print-why">Accessible essays and reporting on regulatory capture, open vs. closed models, platform accountability, and state and federal AI bills from academic, legal, and civil-society authors.</p>
+          <p class="source-print-caveat">Perspective note: multi-author forum; individual contributors span both open-ecosystem and stricter licensing viewpoints.</p>
+        </div>
+        </div>
+      </div>
+      <div class="source-print-group">
+        <h4>Privacy, surveillance, and investigative watchdogs</h4>
+        <div class="source-print-grid">
+        <div class="source-print-item">
+          <div class="source-print-name">ACLU <span class="source-print-meta">(aclu.org &middot; @aclu.org)</span></div>
+          <p class="source-print-funding">Nonprofit funded primarily by individual members and philanthropic foundations (no frontier-lab lobbying).</p>
+          <p class="source-print-why">Strong plain-English reporting and litigation on warrantless government data-broker purchases, facial recognition, automated license-plate networks, and police surveillance tech.</p>
+          <p class="source-print-caveat">Perspective note: civil-rights litigation focus; covers government and policing abuses more than commercial product design.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">Bruce Schneier (Schneier on Security) <span class="source-print-meta">(schneier.com &middot; @schneier.com)</span></div>
+          <p class="source-print-funding">Security technologist, Harvard Kennedy School lecturer, and Chief of Security Architecture at Inrupt (a non-AI decentralized-web firm).</p>
+          <p class="source-print-why">Short, readable posts on AI-supercharged surveillance, social trust and impersonation, public-interest AI, and why harm reduction requires structural law instead of individual self-defense.</p>
+          <p class="source-print-caveat">Perspective note: security-first lens that generally favors broader pre-market commercial oversight than Series 2026-01's open-research boundaries.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">404 Media <span class="source-print-meta">(404media.co &middot; @404media.co)</span></div>
+          <p class="source-print-funding">Independent, journalist-owned publication funded by reader subscriptions.</p>
+          <p class="source-print-why">Best ground-truth investigative beat reporting on real-world AI surveillance deployments, always-listening consumer devices, data brokers, and deepfake fraud.</p>
+          <p class="source-print-caveat">Perspective note: investigative journalism that surfaces harms early; pair with policy groups for legislative remedies.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">Electronic Privacy Information Center (EPIC) <span class="source-print-meta">(epic.org &middot; @epic.org)</span></div>
+          <p class="source-print-funding">Nonprofit funded by individuals and foundations; explicitly refuses Big Tech corporate funding.</p>
+          <p class="source-print-why">Aggressive, independent privacy watchdog suing over automated dragnet surveillance, data brokers, surveillance pricing, and opaque automated decision systems.</p>
+          <p class="source-print-caveat">Perspective note: backs broader AI liability and regulatory mandates than EFF or Series 2026-01's open-weight safe harbors; useful to read alongside EFF to see real policy trade-offs.</p>
+        </div>
+        </div>
+      </div>
+      <div class="source-print-group">
+        <h4>Classrooms, economics, and institutional research</h4>
+        <div class="source-print-grid">
+        <div class="source-print-item">
+          <div class="source-print-name">Ethan Mollick (One Useful Thing) <span class="source-print-meta">(oneusefulthing.org &middot; @emollick.bsky.social)</span></div>
+          <p class="source-print-funding">Wharton School professor studying AI in education and work.</p>
+          <p class="source-print-why">Clearest, least condescending non-technical guide to what current AI systems can and cannot do, why traditional take-home essays broke, and how teachers can protect critical thinking.</p>
+          <p class="source-print-caveat">Perspective note: noticeably more pro-adoption and optimistic than civil-liberties watchdogs; read him for education and capabilities, not privacy or antitrust.</p>
+        </div>
+        <div class="source-print-item">
+          <div class="source-print-name">Brookings Institution &amp; Just Security <span class="source-print-meta">(brookings.edu &middot; @brookings.edu)</span></div>
+          <p class="source-print-funding">Nonprofit public-policy research institute (Brookings) and NYU Law-based national security forum (Just Security, justsecurity.org / @justsecurity.org).</p>
+          <p class="source-print-why">Strong accessible research on local data-center backlash, wage-loss insurance, labor transitions, and statutory boundaries on military and intelligence AI.</p>
+          <p class="source-print-caveat">Perspective note: mainstream institutional policy research; Brookings accepts diversified philanthropic and corporate grants (disclosed publicly).</p>
+        </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="disclosure-print">
+    <p>Why some well-known Washington tech-policy groups are not listed here: several respected D.C. nonprofits (such as the Center for Democracy and Technology, which publishes serious technical work) accept roughly 20% to 25% of their annual budget from corporate donors including OpenAI, Anthropic, Google, Meta, and Microsoft. Because non-experts often ask specifically for voices without direct AI-industry funding ties, this list prioritizes universities, reader-funded journalism, and member- or foundation-backed civil-liberties groups, with explicit perspective caveats on each entry.</p>
+  </section>
+</body>
+</html>

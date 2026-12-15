@@ -269,6 +269,144 @@ def parse_spoke_web(sp: dict) -> dict:
     return {"bluf": bluf, "sections": sections, "tradeoffs": tradeoffs, "refs": refs, "glossary": list(zip(dts, dds))}
 
 
+def parse_companion_md() -> dict:
+    pe = data.PLAIN_ENGLISH
+    md_path = AI_DIR / pe["slug"] / pe["md_filename"]
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    bluf: list[str] = []
+    topics: list[dict] = []
+    sources: list[dict] = []
+    disclosure: list[str] = []
+
+    mode = None
+    cur_topic: dict | None = None
+    cur_source: dict | None = None
+    for raw in lines:
+        line = raw.strip()
+        if line == "### Bottom line up front":
+            mode = "bluf"
+            continue
+        if re.match(r"^###\s+\d+\.\s+", line):
+            mode = "topic"
+            cur_topic = {"risk": "", "actions": [], "note": ""}
+            topics.append(cur_topic)
+            continue
+        if line == "### Independent sources worth following":
+            mode = "sources"
+            cur_topic = None
+            continue
+        if line == "Selection and funding note:":
+            mode = "disclosure"
+            cur_source = None
+            continue
+        if not line or line == "---":
+            continue
+
+        if mode == "bluf":
+            bluf.append(clean_md_prose(line))
+        elif mode == "topic" and cur_topic is not None:
+            if line.startswith("What is at risk:"):
+                cur_topic["risk"] = clean_md_prose(line[len("What is at risk:"):])
+            elif line.startswith("* "):
+                cur_topic["actions"].append(clean_md_prose(line[2:]))
+            elif line.startswith("Underlying statutory brief(s):"):
+                continue
+            else:
+                cur_topic["note"] = clean_md_prose(line)
+        elif mode == "sources":
+            if line.startswith("#### "):
+                continue
+            if line.startswith("**") and "**" in line[2:]:
+                cur_source = {"funding": "", "why": "", "caveat": ""}
+                sources.append(cur_source)
+            elif cur_source is not None:
+                if line.startswith("Funding:"):
+                    cur_source["funding"] = clean_md_prose(line[len("Funding:"):])
+                elif not cur_source["why"]:
+                    cur_source["why"] = clean_md_prose(line)
+                else:
+                    cur_source["caveat"] = clean_md_prose(line)
+        elif mode == "disclosure":
+            disclosure.append(clean_md_prose(line))
+    return {"bluf": bluf, "topics": topics, "sources": sources, "disclosure": disclosure}
+
+
+def parse_companion_print() -> dict:
+    pe = data.PLAIN_ENGLISH
+    html = (AI_DIR / pe["slug"] / "brief.html").read_text(encoding="utf-8")
+    m_bluf = re.search(r'<section class="bluf-box">(.*?)</section>', html, re.S)
+    assert m_bluf
+    bluf = [clean_inline_html(p) for p in re.findall(r"<p>(.*?)</p>", m_bluf.group(1), re.S)]
+
+    topics = []
+    for block in re.findall(r'<section class="topic-block">(.*?)</section>', html, re.S):
+        m_risk = re.search(r'<p class="risk-line"><strong>What is at risk:</strong>(.*?)</p>', block, re.S)
+        assert m_risk
+        risk = clean_inline_html(m_risk.group(1))
+        actions = [clean_inline_html(li) for li in re.findall(r"<li>(.*?)</li>", block, re.S)]
+        m_note = re.search(r'<p class="note-line">(.*?)</p>', block, re.S)
+        assert m_note
+        note = clean_inline_html(m_note.group(1))
+        topics.append({"risk": risk, "actions": actions, "note": note})
+
+    sources = []
+    for item in re.findall(r'<div class="source-print-item">(.*?)</div>\s*(?=<div class="source-print-item">|</div>)', html, re.S):
+        m_f = re.search(r'<p class="source-print-funding">(.*?)</p>', item, re.S)
+        m_w = re.search(r'<p class="source-print-why">(.*?)</p>', item, re.S)
+        m_c = re.search(r'<p class="source-print-caveat">(.*?)</p>', item, re.S)
+        assert m_f and m_w and m_c
+        sources.append({
+            "funding": clean_inline_html(m_f.group(1)),
+            "why": clean_inline_html(m_w.group(1)),
+            "caveat": clean_inline_html(m_c.group(1)),
+        })
+
+    m_disc = re.search(r'<section class="disclosure-print">(.*?)</section>', html, re.S)
+    assert m_disc
+    disclosure = [clean_inline_html(p) for p in re.findall(r"<p>(.*?)</p>", m_disc.group(1), re.S)]
+    return {"bluf": bluf, "topics": topics, "sources": sources, "disclosure": disclosure}
+
+
+def parse_companion_web() -> dict:
+    pe = data.PLAIN_ENGLISH
+    html = (AI_DIR / pe["slug"] / "index.html").read_text(encoding="utf-8")
+    m_bluf = re.search(r'<section id="bluf" class="bluf-card">(.*?)</section>', html, re.S)
+    assert m_bluf
+    bluf = [clean_inline_html(p) for p in re.findall(r"<p data-verbatim>(.*?)</p>", m_bluf.group(1), re.S)]
+
+    topics = []
+    for tp in pe["topics"]:
+        m_sec = re.search(rf'<section id="{re.escape(tp["id"])}" class="brief-section">(.*?)</section>', html, re.S)
+        assert m_sec, f"Missing companion section {tp['id']}"
+        blk = m_sec.group(1)
+        m_risk = re.search(r"<p data-verbatim-risk>(.*?)</p>", blk, re.S)
+        m_ul = re.search(r'<ul class="pillar-bullets" data-verbatim-actions>(.*?)</ul>', blk, re.S)
+        m_note = re.search(r"<p data-verbatim-note>(.*?)</p>", blk, re.S)
+        assert m_risk and m_ul and m_note
+        topics.append({
+            "risk": clean_inline_html(m_risk.group(1)),
+            "actions": [clean_inline_html(li) for li in re.findall(r"<li>(.*?)</li>", m_ul.group(1), re.S)],
+            "note": clean_inline_html(m_note.group(1)),
+        })
+
+    sources = []
+    for card in re.findall(r'<article class="source-card" data-verbatim-source>(.*?)</article>', html, re.S):
+        m_f = re.search(r'<p class="source-funding" data-verbatim-funding>(.*?)</p>', card, re.S)
+        m_w = re.search(r'<p class="source-why" data-verbatim-why>(.*?)</p>', card, re.S)
+        m_c = re.search(r'<p class="source-caveat" data-verbatim-caveat>(.*?)</p>', card, re.S)
+        assert m_f and m_w and m_c
+        sources.append({
+            "funding": clean_inline_html(m_f.group(1)),
+            "why": clean_inline_html(m_w.group(1)),
+            "caveat": clean_inline_html(m_c.group(1)),
+        })
+
+    m_disc = re.search(r"<p data-verbatim-disclosure>(.*?)</p>", html, re.S)
+    assert m_disc
+    disclosure = [clean_inline_html(m_disc.group(1))]
+    return {"bluf": bluf, "topics": topics, "sources": sources, "disclosure": disclosure}
+
+
 def check_parity():
     # Hub parity
     h_md = parse_hub_md()
@@ -276,6 +414,15 @@ def check_parity():
     h_wb = parse_hub_web()
     assert h_md == h_pr == h_wb, f"Hub tri-format parity mismatch:\nMD={h_md}\nPR={h_pr}\nWB={h_wb}"
     assert len(h_md["pillars"]) == 6 and len(h_md["tradeoffs"]) == 6 and len(h_md["refs"]) == 6
+
+    # Companion parity
+    c_md = parse_companion_md()
+    c_pr = parse_companion_print()
+    c_wb = parse_companion_web()
+    assert c_md == c_pr == c_wb, f"Companion tri-format parity mismatch:\nMD={c_md}\nPR={c_pr}\nWB={c_wb}"
+    assert len(c_md["topics"]) == len(data.PLAIN_ENGLISH["topics"])
+    expected_src = sum(len(g["items"]) for g in data.PLAIN_ENGLISH["source_groups"])
+    assert len(c_md["sources"]) == expected_src, (len(c_md["sources"]), expected_src)
 
     # Spokes parity
     total_gl = 0
@@ -290,7 +437,8 @@ def check_parity():
         total_gl += len(s_md["glossary"])
 
     print(
-        f"[PASS] 100% verbatim tri-format parity verified across Hub (6 pillars, 6 tradeoffs, 6 refs) "
+        f"[PASS] 100% verbatim tri-format parity verified across Hub (6 pillars, 6 tradeoffs, 6 refs), "
+        f"Plain-English Companion ({len(c_md['topics'])} topics, {expected_src} sources), "
         f"and all 6 Spokes ({total_gl} total scoped glossary entries)."
     )
 
@@ -300,12 +448,16 @@ def check_parity():
 # ---------------------------------------------------------------------------
 
 def check_wp_aisigns_and_terms():
+    pe = data.PLAIN_ENGLISH
     files_to_scan = [
         REPO / "index.html",
         REPO / "README.md",
         AI_DIR / data.HUB["md_filename"],
         AI_DIR / "brief.html",
         AI_DIR / "index.html",
+        AI_DIR / pe["slug"] / pe["md_filename"],
+        AI_DIR / pe["slug"] / "brief.html",
+        AI_DIR / pe["slug"] / "index.html",
     ]
     for sp in data.SPOKES:
         files_to_scan.extend([
@@ -388,14 +540,23 @@ def check_pdfs_and_labels():
         spoke_web = (AI_DIR / sp["slug"] / "index.html").read_text(encoding="utf-8")
         assert f"Download PDF ({pages} pp.)" in spoke_web, f"Missing/stale page label in {sp['slug']}/index.html"
 
+    pe = data.PLAIN_ENGLISH
+    comp_pdf = AI_DIR / pe["slug"] / pe["pdf_filename"]
+    comp_pages = count_pdf_pages(comp_pdf)
+    assert 2 <= comp_pages <= 5, f"Companion PDF page count {comp_pages} outside 2-5 range"
+    comp_web = (AI_DIR / pe["slug"] / "index.html").read_text(encoding="utf-8")
+    assert f"Download PDF ({comp_pages} pp.)" in comp_web, "Missing/stale PDF label in plain-english/index.html"
+
     root_html = (REPO / "index.html").read_text(encoding="utf-8")
     hub_web = (AI_DIR / "index.html").read_text(encoding="utf-8")
     readme = (REPO / "README.md").read_text(encoding="utf-8")
 
     assert f"Overview PDF ({hub_pages} pp.)" in root_html
+    assert f"Plain-English Guide ({comp_pages} pp.)" in root_html
     assert f"Executive overview ({hub_pages} pp.)" in root_html
     assert f"Download Overview PDF ({hub_pages} pp.)" in hub_web
     assert f"Executive Overview PDF ({hub_pages} pages)" in readme
+    assert f"[PDF ({comp_pages} pp.)](./ai-governance/{pe['slug']}/{pe['pdf_filename']})" in readme
 
     for sp in data.SPOKES:
         p = spoke_pages[sp["slug"]]
@@ -403,14 +564,16 @@ def check_pdfs_and_labels():
         assert f"PDF ({p}p)" in root_html, f"Missing PDF ({p}p) for {sp['slug']} in Root archive"
         assert f"({p} pp.)" in readme, f"Missing ({p} pp.) for {sp['slug']} in README"
 
-    expected_ogs = [ASSETS_DIR / "og-index.png", ASSETS_DIR / data.HUB["og_filename"]] + [
-        ASSETS_DIR / sp["og_filename"] for sp in data.SPOKES
-    ]
+    expected_ogs = [
+        ASSETS_DIR / "og-index.png",
+        ASSETS_DIR / data.HUB["og_filename"],
+        ASSETS_DIR / pe["og_filename"],
+    ] + [ASSETS_DIR / sp["og_filename"] for sp in data.SPOKES]
     for og in expected_ogs:
         assert og.is_file() and og.stat().st_size > 100_000, f"Invalid OG asset {og}"
 
     summary = ", ".join(f"{sp['num']}:{spoke_pages[sp['slug']]}p" for sp in data.SPOKES)
-    print(f"[PASS] PDFs & OG assets verified: Hub={hub_pages}p, Spokes=[{summary}], {len(expected_ogs)} OG PNGs (>100KB).")
+    print(f"[PASS] PDFs & OG assets verified: Hub={hub_pages}p, Companion={comp_pages}p, Spokes=[{summary}], {len(expected_ogs)} OG PNGs (>100KB).")
 
 
 # ---------------------------------------------------------------------------
@@ -719,11 +882,48 @@ def check_browser():
                 assert sp_res["emptyDisp"] == "block", (slug, sp_res["emptyDisp"])
                 assert sp_res["resetCount"] == f"Showing {expected_total} of {expected_total} entries", (slug, sp_res["resetCount"])
 
+            # 5. Plain-English Companion page check
+            pe = data.PLAIN_ENGLISH
+            nav(f"file://{AI_DIR / pe['slug'] / 'index.html'}", f"/ai-governance/{pe['slug']}/index.html")
+            comp_res = cdp_eval(ws, cnt, """(() => {
+              const active = document.querySelector('.series-pill[aria-current="page"]');
+              const details = document.querySelector('.deep-links-details');
+              const beforeOpen = details.open;
+              details.querySelector('summary').click();
+              const afterOpen = details.open;
+              const beforeTheme = document.documentElement.getAttribute('data-theme');
+              document.getElementById('theme-toggle-btn').click();
+              const afterTheme = document.documentElement.getAttribute('data-theme');
+              document.getElementById('theme-toggle-btn').click();
+              return {
+                activeHref: active ? active.getAttribute('href') : null,
+                activeText: active ? active.textContent.trim() : null,
+                topics: document.querySelectorAll('section.brief-section .risk-box').length,
+                sources: document.querySelectorAll('.source-card').length,
+                beforeOpen,
+                afterOpen,
+                toggledTheme: beforeTheme !== afterTheme,
+                overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+              };
+            })()""", console_errors)
+            expected_src = sum(len(g["items"]) for g in pe["source_groups"])
+            assert comp_res == {
+                "activeHref": "./",
+                "activeText": pe["nav_label"],
+                "topics": len(pe["topics"]),
+                "sources": expected_src,
+                "beforeOpen": False,
+                "afterOpen": True,
+                "toggledTheme": True,
+                "overflowX": False,
+            }, comp_res
+
             assert not console_errors, f"Console errors observed: {console_errors}"
             ws.close()
             print(
                 f"[PASS] Headless Chromium CDP verified root index controls, 3 legacy hash redirects, "
-                f"Hub layout, all 6 Spokes, {tested_popovers} inline-term popovers, keyboard Enter/Escape, "
+                f"Hub layout, Plain-English Companion ({len(pe['topics'])} topics, {expected_src} sources), "
+                f"all 6 Spokes, {tested_popovers} inline-term popovers, keyboard Enter/Escape, "
                 f"all scoped category filters/search, and zero console errors."
             )
         finally:

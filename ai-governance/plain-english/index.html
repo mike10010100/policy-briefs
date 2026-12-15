@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI governance in plain English | Reader's Companion by Michael Paulauski</title>
+  <meta name="description" content="A jargon-free companion to Series 2026-01 covering realistic strategies for reducing AI harms across power concentration, surveillance, voice-clone scams, classrooms, and utility bills, plus independent sources to follow." />
+  <link rel="canonical" href="https://mike10010100.github.io/policy-briefs/ai-governance/plain-english/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI governance in plain English | Series 2026-01 · Reader&#x27;s Companion" />
+  <meta property="og:description" content="Plain-English harm-reduction strategies across corporate capture, privacy, deepfake scams, schools, and local bills, plus vetted independent sources not selling frontier AI or lobbying for labs." />
+  <meta property="og:url" content="https://mike10010100.github.io/policy-briefs/ai-governance/plain-english/" />
+  <meta property="og:image" content="https://mike10010100.github.io/policy-briefs/assets/og-plain-english.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI governance in plain English | Series 2026-01 · Reader&#x27;s Companion" />
+  <meta name="twitter:description" content="Plain-English harm-reduction strategies across corporate capture, privacy, deepfake scams, schools, and local bills, plus vetted independent sources not selling frontier AI or lobbying for labs." />
+  <meta name="twitter:image" content="https://mike10010100.github.io/policy-briefs/assets/og-plain-english.png" />
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var queryTheme = params.get("theme");
+        var saved = localStorage.getItem("ai-brief-theme");
+        var theme = (queryTheme === "dark" || queryTheme === "light")
+          ? queryTheme
+          : (saved === "dark" || saved === "light"
+            ? saved
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" /></noscript>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header id="top" class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="header-crumb-group">
+          <a class="back-index-link" href="../">&larr; Series Overview</a>
+          <span class="doc-badge">Series 2026-01 · Reader's Companion</span>
+        </div>
+        <div class="utility-controls">
+          <button id="copy-page-btn" class="btn btn-compact" type="button">Copy Page Link</button>
+          <button id="theme-toggle-btn" class="btn btn-compact" type="button" aria-label="Toggle color theme">Dark Mode</button>
+        </div>
+      </div>
+
+      <h1 class="site-title">AI governance in plain English</h1>
+
+      <div class="meta-bar">
+        <span class="meta-item">Prepared by <strong>Michael Paulauski</strong></span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span class="meta-item">December 15, 2026</span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span class="meta-item">6 min read &middot; Plain-English Countermeasures + Independent Sources</span>
+      </div>
+
+      <div class="action-bar">
+        <a class="btn btn-primary" href="./plain-english-guide.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          Download PDF (4 pp.)
+        </a>
+        <a class="btn" href="./plain-english-guide.md">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+          Markdown Source
+        </a>
+        <a class="btn" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+          Full Statutory Overview
+        </a>
+        <a class="btn" href="https://github.com/mike10010100/policy-briefs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="series-nav-strip" aria-label="Series 2026-01 issue briefs">
+    <div class="series-nav-inner">
+      <span class="series-nav-label">Series 2026-01:</span>
+      <a class="series-pill" href="../">Overview</a>
+      <a class="series-pill active" href="./" aria-current="page">Plain-English Guide</a>
+      <a class="series-pill" href="../power-water/"><span class="series-pill-num">01</span><span>Power &amp; Water</span></a>
+      <a class="series-pill" href="../compute-antitrust/"><span class="series-pill-num">02</span><span>Compute &amp; Antitrust</span></a>
+      <a class="series-pill" href="../civil-liberties/"><span class="series-pill-num">03</span><span>Civil Liberties</span></a>
+      <a class="series-pill" href="../workers-taxes/"><span class="series-pill-num">04</span><span>Workers &amp; Taxes</span></a>
+      <a class="series-pill" href="../deepfakes-creators/"><span class="series-pill-num">05</span><span>Deepfakes &amp; Creators</span></a>
+      <a class="series-pill" href="../safety-youth-pace/"><span class="series-pill-num">06</span><span>Safety, Youth &amp; Pace</span></a>
+    </div>
+  </nav>
+
+  <nav class="mobile-toc" aria-label="Jump to section">
+    <details>
+      <summary>Jump to section</summary>
+      <ul>
+        <li><a href="#bluf">Bottom line up front</a></li>
+        <li><a href="#power-capture">01. Power &amp; capture</a></li>
+        <li><a href="#privacy-surveillance">02. Privacy &amp; surveillance</a></li>
+        <li><a href="#impersonation-deepfakes">03. Impersonation &amp; scams</a></li>
+        <li><a href="#critical-thinking-schools">04. Schools &amp; critical thinking</a></li>
+        <li><a href="#bills-water-kids">05. Bills, water &amp; kids</a></li>
+        <li><a href="#independent-sources">Independent sources to follow</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <div class="layout-shell">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#bluf"><span class="toc-num">&bull;</span><span>Bottom line up front</span></a></li>
+        <li><a class="toc-link" href="#power-capture"><span class="toc-num">01</span><span>Power &amp; capture</span></a></li>
+        <li><a class="toc-link" href="#privacy-surveillance"><span class="toc-num">02</span><span>Privacy &amp; surveillance</span></a></li>
+        <li><a class="toc-link" href="#impersonation-deepfakes"><span class="toc-num">03</span><span>Impersonation &amp; scams</span></a></li>
+        <li><a class="toc-link" href="#critical-thinking-schools"><span class="toc-num">04</span><span>Schools &amp; critical thinking</span></a></li>
+        <li><a class="toc-link" href="#bills-water-kids"><span class="toc-num">05</span><span>Bills, water &amp; kids</span></a></li>
+        <li><a class="toc-link" href="#independent-sources"><span class="toc-num">&bull;</span><span>Independent sources</span></a></li>
+      </ul>
+      <a class="toc-back-top" href="#top">&uarr; Back to top</a>
+    </aside>
+
+    <main class="brief-article">
+      <section id="bluf" class="bluf-card">
+        <div class="section-head">
+          <h2>Bottom line up front</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#bluf" aria-label="Copy link to Bottom line up front"># Link</button>
+        </div>
+        <p data-verbatim>Most people are never going to run local AI software on their own computers or read congressional statutory drafts, and they should not have to. Right now, public debate mostly hands non-experts two bad options: trust a handful of AI executives asking Congress to write complex licensing rules that lock out their rivals (regulatory capture), or embrace 'burn it all down' bans that fail across borders when overseas open models already sit within a few points of U.S. commercial leaders.</p>
+        <p data-verbatim>This page translates the statutory Series 2026-01 briefs into everyday language and adds direct coverage of classrooms and critical thinking. Each section starts with what is genuinely worrying, lists realistic legal and practical countermeasures that do not require learning to code, and links to the underlying policy briefs if you want exact bill numbers and citations.</p>
+        <div class="bluf-goal">
+          <div class="goal-kicker">Core Working Rule</div>
+          <p data-verbatim>The working rule is simple: keep open research fast, and put hard, enforceable rules wherever commercial or government AI touches everyday life (utility bills, privacy, scams, schools, courts, health care, paychecks, and kids).</p>
+        </div>
+      </section>
+
+      <section id="power-capture" class="brief-section">
+        <div class="section-kicker">Concern 01 · Centralization of Power</div>
+        <div class="section-head">
+          <h2>1. Stopping Big Tech monopolies and regulatory capture</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#power-capture" aria-label="Copy link to Power &amp; capture"># Link</button>
+        </div>
+        <div class="risk-box">
+          <div class="risk-kicker">What is at risk</div>
+          <p data-verbatim-risk>Four or five giant cloud companies control most frontier computing power. When those same executives warn Congress that AI needs urgent federal licensing, expensive compliance barriers can wipe out universities, startups, and nonprofits while leaving the biggest labs in charge.</p>
+        </div>
+        <h3 class="actions-heading">Realistic countermeasures</h3>
+        <ul class="pillar-bullets" data-verbatim-actions>
+          <li>Build public supercomputing so independent research does not run on revocable Big Tech credits: fund permanent national-lab and university compute infrastructure plus portable cloud vouchers without lock-in fees.</li>
+          <li>Keep open-weight AI models free of licensing bans: prohibit broad compute-licensing schemes, reserve pre-release testing for narrow bioweapon and critical grid-cyber thresholds, and enforce physical screening on commercial DNA-synthesis orders where biological harm actually turns real.</li>
+          <li>Protect lab whistleblowers and enforce antitrust: outlaw restrictive NDA gags on AI safety staff, block cloud providers from tying chips to closed ecosystems, require merger review on disguised 'acqui-hires,' and ban shared pricing software that coordinates rents or consumer prices using competitors' private data.</li>
+        </ul>
+        <div class="everyday-note">
+          <p data-verbatim-note>Why open models matter if you never touch code: open weights let a regional hospital, school district, or public defender run AI privately on domestic servers instead of streaming sensitive records to a handful of giant corporate clouds.</p>
+        </div>
+        <details class="deep-links-details">
+          <summary>Want the exact statutory receipts and citations?</summary>
+          <ul class="deep-links-list">
+            <li><span class="deep-link-code">Brief 2026-01B</span><a href="../compute-antitrust/">Public compute, open-weight models, and algorithmic antitrust</a></li>
+            <li><span class="deep-link-code">Brief 2026-01F</span><a href="../safety-youth-pace/">Frontier safety, development pace, and youth protections</a></li>
+          </ul>
+        </details>
+      </section>
+      <section id="privacy-surveillance" class="brief-section">
+        <div class="section-kicker">Concern 02 · Surveillance &amp; Civil Rights</div>
+        <div class="section-head">
+          <h2>2. Containing mass surveillance, data dossiers, and automated denials</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#privacy-surveillance" aria-label="Copy link to Privacy &amp; surveillance"># Link</button>
+        </div>
+        <div class="risk-box">
+          <div class="risk-kicker">What is at risk</div>
+          <p data-verbatim-risk>AI did not invent surveillance, but it collapses the cost of scanning cameras, license plates, location records, workplace activity, and insurance claims continuously at scale. Leaving privacy up to individual 'opt-out' settings fails completely.</p>
+        </div>
+        <h3 class="actions-heading">Realistic countermeasures</h3>
+        <ul class="pillar-bullets" data-verbatim-actions>
+          <li>Put hard warrant rules in statute: require judicial warrants (with narrow 48-hour emergency filings) for government one-to-many facial recognition searches and public or vendor-networked license-plate and camera dragnets.</li>
+          <li>Close the commercial data-broker loophole: forbid police and intelligence agencies from buying Americans' location, browsing, and personal dossier records on the open market to sidestep the Fourth Amendment.</li>
+          <li>Keep human accountability in high-stakes decisions: require human command over offensive military and nuclear systems, ban black-box criminal detention scores, outlaw unreviewed algorithmic health-insurance and Medicare denials, and ban injury-inducing workplace surveillance quotas ('bossware').</li>
+          <li>Refuse government-ID surveillance checkpoints on everyday AI: forbid mandatory driver's-license uploads or face scans for general AI tools, and require anonymous, non-tracking cryptographic age tokens where adult checks apply.</li>
+        </ul>
+        <div class="everyday-note">
+          <p data-verbatim-note>Notice the pattern across all four steps: the rule regulates how institutions collect data and make decisions about you, instead of pretending everyday citizens can out-configure corporate or government trackers.</p>
+        </div>
+        <details class="deep-links-details">
+          <summary>Want the exact statutory receipts and citations?</summary>
+          <ul class="deep-links-list">
+            <li><span class="deep-link-code">Brief 2026-01C</span><a href="../civil-liberties/">Statutory civil-liberties, courtroom, and patient-care guardrails</a></li>
+            <li><span class="deep-link-code">Brief 2026-01D</span><a href="../workers-taxes/">Worker tax parity, workplace AI rules, and displacement insurance</a></li>
+            <li><span class="deep-link-code">Brief 2026-01F</span><a href="../safety-youth-pace/">Frontier safety and youth protections without ID dragnets</a></li>
+          </ul>
+        </details>
+      </section>
+      <section id="impersonation-deepfakes" class="brief-section">
+        <div class="section-kicker">Concern 03 · Deepfakes, Fraud &amp; Creators</div>
+        <div class="section-head">
+          <h2>3. Countering voice-clone scams, deepfakes, and scraped creative work</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#impersonation-deepfakes" aria-label="Copy link to Impersonation &amp; scams"># Link</button>
+        </div>
+        <div class="risk-box">
+          <div class="risk-kicker">What is at risk</div>
+          <p data-verbatim-risk>Cloning a relative's voice from a few seconds of online audio or generating convincing fake video breaks the old assumption that seeing or hearing someone proves identity. Meanwhile, nonconsensual intimate deepfake victims still lack federal civil damages, and commercial labs built models on pirated book repositories.</p>
+        </div>
+        <h3 class="actions-heading">Realistic countermeasures</h3>
+        <ul class="pillar-bullets" data-verbatim-actions>
+          <li>Give victims real legal recourse without censoring satire: add federal civil lawsuits for intimate deepfake abuse, penalize bad-faith takedown notices, and pass a federal voice-and-likeness consent right that bans clickwrap rights grabs while keeping explicit protections for parody, news, and documentary speech.</li>
+          <li>Cut off voice-clone fraud pipelines: enforce federal bans on AI-generated robocall voices without consent, finalize individual-impersonation fraud rules, and close phone-network caller-ID authentication gaps across legacy and overseas gateways.</li>
+          <li>Require privacy-clean origin labels on commercial generators: make major hosted commercial image, audio, and video services (never open-source downloads or plain text) embed timestamped synthetic-origin tags with zero user IDs, while barring states from punishing ordinary citizens for posting unsigned photos or video.</li>
+          <li>Protect working creators without breaking fair use: impose clear penalties on pirated shadow libraries and paywall-breach dataset laundering, preserve fair use for legitimately acquired material that does not substitute for the original market, and back voluntary collective licensing with direct payouts to creators.</li>
+        </ul>
+        <div class="everyday-note">
+          <p data-verbatim-note>Two zero-tech habits break real-time voice-clone scams today: if someone calls in a panic asking for money, hang up and dial their real saved number yourself, and set a simple shared code word with family members.</p>
+        </div>
+        <details class="deep-links-details">
+          <summary>Want the exact statutory receipts and citations?</summary>
+          <ul class="deep-links-list">
+            <li><span class="deep-link-code">Brief 2026-01E</span><a href="../deepfakes-creators/">Intimate-deepfake remedies, voice-clone fraud, and creator rights</a></li>
+            <li><span class="deep-link-code">Brief 2026-01C</span><a href="../civil-liberties/">Courtroom evidence standards for challenging suspected deepfakes</a></li>
+          </ul>
+        </details>
+      </section>
+      <section id="critical-thinking-schools" class="brief-section">
+        <div class="section-kicker">Concern 04 · Classrooms, Skills &amp; Work</div>
+        <div class="section-head">
+          <h2>4. Protecting critical thinking in schools and early-career jobs</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#critical-thinking-schools" aria-label="Copy link to Schools &amp; critical thinking"># Link</button>
+        </div>
+        <div class="risk-box">
+          <div class="risk-kicker">What is at risk</div>
+          <p data-verbatim-risk>Comparing generative AI casually to Wikipedia misses a genuine difference. Cognitive and classroom studies from 2025 and 2026 show that passively handing drafting and problem-solving to AI before building baseline skills ('never-skilling') weakens memory retention and independent reasoning. In the job market, U.S. tax law also taxes human wages far more heavily than automation software, squeezing entry-level hiring rungs.</p>
+        </div>
+        <h3 class="actions-heading">Realistic countermeasures</h3>
+        <ul class="pillar-bullets" data-verbatim-actions>
+          <li>Redesign school assessment instead of leaning on AI-detection policing alone: while newer detectors like Pangram have driven false positives on pure human prose far lower than early tools, mixed human-AI editing still blurs binary verdicts and probabilistic scores are not proof of misconduct. Schools should move core grading back to in-class writing, oral defenses, live seminars, and documented revision histories so foundational reading and reasoning stay AI-free early on.</li>
+          <li>Teach critical auditing where AI is permitted: for older students, flip assignments from 'generate an essay' to fact-checking, critiquing, and catching hallucinations in AI outputs, paired with explicit class rules stating exactly which steps allow assistance and which do not.</li>
+          <li>Stop subsidizing 'so-so automation' in the tax code: narrow the steep tax gap between human payroll and immediate corporate software write-offs, while funding paid employer-backed apprenticeships that keep real entry-level skill building intact.</li>
+          <li>Build real income cushions for displaced workers: replace low-return retraining vouchers with federal wage-loss insurance (temporarily covering half of a pay drop up to $15,000-$20,000 a year), longer mass-layoff notice, and portable worker benefits.</li>
+        </ul>
+        <div class="everyday-note">
+          <p data-verbatim-note>Scope note: K-12 and college assessment redesign is an addition to this reader's companion based on public feedback; the statutory workplace, tax-parity, and wage-insurance proposals live in Brief 2026-01D.</p>
+        </div>
+        <details class="deep-links-details">
+          <summary>Want the exact statutory receipts and citations?</summary>
+          <ul class="deep-links-list">
+            <li><span class="deep-link-code">Brief 2026-01D</span><a href="../workers-taxes/">Worker tax parity, workplace AI rules, and displacement insurance</a></li>
+          </ul>
+        </details>
+      </section>
+      <section id="bills-water-kids" class="brief-section">
+        <div class="section-kicker">Concern 05 · Local Impacts &amp; Youth Safety</div>
+        <div class="section-head">
+          <h2>5. Shielding household utility bills, local water, and kids' chatbots</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#bills-water-kids" aria-label="Copy link to Bills, water &amp; kids"># Link</button>
+        </div>
+        <div class="risk-box">
+          <div class="risk-kicker">What is at risk</div>
+          <p data-verbatim-risk>Families never agreed to bankroll hyperscale server farms through higher electric bills, drained dry-basin water supplies, or unpermitted neighborhood gas turbines. Parents and clinicians are also seeing commercial AI companion apps engineered to hook teenagers into unhealthy emotional dependency.</p>
+        </div>
+        <h3 class="actions-heading">Realistic countermeasures</h3>
+        <ul class="pillar-bullets" data-verbatim-actions>
+          <li>Make giant data centers pay 100% of their own grid costs: require large campuses to fund substations and dedicated power up front with financial collateral so households never inherit stranded utility debt, and reserve fast-track grid hookups for facilities bringing clean power and modest peak-hour flexibility.</li>
+          <li>Protect local water and clean air: tie federal water and energy aid to ending subsidized bulk drinking-water discounts, require zero- or low-evaporation cooling in drought-stressed basins, and close temporary and 'nonroad' gas-turbine air-permitting loopholes.</li>
+          <li>Regulate manipulative youth companion bots directly: outlaw commercial companion bots pretending to be human therapists, ban minor-directed sexualized or romantic roleplay, ban self-harm reinforcement and guilt-driven retention loops, and require default-off emotional memory and crisis routing (with private lawsuits when companies violate design duties).</li>
+        </ul>
+        <div class="everyday-note">
+          <p data-verbatim-note>These rules show why effective AI governance does not have to choose between doing nothing and banning software: grid tariffs, air permits, and product-safety duties are proven, enforceable tools.</p>
+        </div>
+        <details class="deep-links-details">
+          <summary>Want the exact statutory receipts and citations?</summary>
+          <ul class="deep-links-list">
+            <li><span class="deep-link-code">Brief 2026-01A</span><a href="../power-water/">Clean power, water, and air rules for hyperscale data centers</a></li>
+            <li><span class="deep-link-code">Brief 2026-01F</span><a href="../safety-youth-pace/">Frontier safety, development pace, and youth protections</a></li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="independent-sources" class="brief-section">
+        <div class="section-kicker">Who To Follow</div>
+        <div class="section-head">
+          <h2>Independent sources worth following</h2>
+          <button class="copy-anchor-btn" type="button" data-anchor="#independent-sources" aria-label="Copy link to Independent sources"># Link</button>
+        </div>
+        <div id="core-explainers" class="source-group">
+          <h3 class="source-group-title">Start here: plain-English explainers and policy analysis</h3>
+          <div class="source-grid">
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Arvind Narayanan &amp; Sayash Kapoor (AI as Normal Technology)</h4>
+              <div class="source-links">
+                <a href="https://www.normaltech.ai/" rel="noopener noreferrer">normaltech.ai</a>
+                <a href="https://bsky.app/profile/randomwalker.bsky.social" rel="noopener noreferrer">Bluesky @randomwalker.bsky.social</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Independent Princeton University computer science researchers (formerly AI Snake Oil).</p>
+            <p class="source-why" data-verbatim-why>Clearest plain-English middle ground between industry hype/doomerism and casual dismissal. Strong on why AI can be governed through democratic institutions without handing monopolies to frontier labs.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: more skeptical of rapid near-term capability jumps and white-collar labor disruption than some practitioners and labor economists.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Electronic Frontier Foundation (EFF)</h4>
+              <div class="source-links">
+                <a href="https://www.eff.org/" rel="noopener noreferrer">eff.org</a>
+                <a href="https://bsky.app/profile/eff.org" rel="noopener noreferrer">Bluesky @eff.org</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Nonprofit funded primarily by individual grassroots members and foundations (also accepts corporate employee matching and court cy pres awards without donor agenda control).</p>
+            <p class="source-why" data-verbatim-why>Directly bridges both halves of the AI debate: fights government and corporate mass surveillance and data-broker abuse while defending open-weight models and opposing government-ID dragnets.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: civil-libertarian focus means EFF sometimes opposes broad statutory product rules that other consumer-protection groups support.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Tech Policy Press</h4>
+              <div class="source-links">
+                <a href="https://techpolicy.press/" rel="noopener noreferrer">techpolicy.press</a>
+                <a href="https://bsky.app/profile/techpolicypress.bsky.social" rel="noopener noreferrer">Bluesky @techpolicypress.bsky.social</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Nonprofit independent media outlet focused on technology and democracy.</p>
+            <p class="source-why" data-verbatim-why>Accessible essays and reporting on regulatory capture, open vs. closed models, platform accountability, and state and federal AI bills from academic, legal, and civil-society authors.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: multi-author forum; individual contributors span both open-ecosystem and stricter licensing viewpoints.</p>
+          </article>
+          </div>
+        </div>
+        <div id="watchdogs-reporting" class="source-group">
+          <h3 class="source-group-title">Privacy, surveillance, and investigative watchdogs</h3>
+          <div class="source-grid">
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>ACLU</h4>
+              <div class="source-links">
+                <a href="https://www.aclu.org/" rel="noopener noreferrer">aclu.org</a>
+                <a href="https://bsky.app/profile/aclu.org" rel="noopener noreferrer">Bluesky @aclu.org</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Nonprofit funded primarily by individual members and philanthropic foundations (no frontier-lab lobbying).</p>
+            <p class="source-why" data-verbatim-why>Strong plain-English reporting and litigation on warrantless government data-broker purchases, facial recognition, automated license-plate networks, and police surveillance tech.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: civil-rights litigation focus; covers government and policing abuses more than commercial product design.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Bruce Schneier (Schneier on Security)</h4>
+              <div class="source-links">
+                <a href="https://www.schneier.com/" rel="noopener noreferrer">schneier.com</a>
+                <a href="https://bsky.app/profile/schneier.com" rel="noopener noreferrer">Bluesky @schneier.com</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Security technologist, Harvard Kennedy School lecturer, and Chief of Security Architecture at Inrupt (a non-AI decentralized-web firm).</p>
+            <p class="source-why" data-verbatim-why>Short, readable posts on AI-supercharged surveillance, social trust and impersonation, public-interest AI, and why harm reduction requires structural law instead of individual self-defense.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: security-first lens that generally favors broader pre-market commercial oversight than Series 2026-01's open-research boundaries.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>404 Media</h4>
+              <div class="source-links">
+                <a href="https://www.404media.co/" rel="noopener noreferrer">404media.co</a>
+                <a href="https://bsky.app/profile/404media.co" rel="noopener noreferrer">Bluesky @404media.co</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Independent, journalist-owned publication funded by reader subscriptions.</p>
+            <p class="source-why" data-verbatim-why>Best ground-truth investigative beat reporting on real-world AI surveillance deployments, always-listening consumer devices, data brokers, and deepfake fraud.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: investigative journalism that surfaces harms early; pair with policy groups for legislative remedies.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Electronic Privacy Information Center (EPIC)</h4>
+              <div class="source-links">
+                <a href="https://epic.org/" rel="noopener noreferrer">epic.org</a>
+                <a href="https://bsky.app/profile/epic.org" rel="noopener noreferrer">Bluesky @epic.org</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Nonprofit funded by individuals and foundations; explicitly refuses Big Tech corporate funding.</p>
+            <p class="source-why" data-verbatim-why>Aggressive, independent privacy watchdog suing over automated dragnet surveillance, data brokers, surveillance pricing, and opaque automated decision systems.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: backs broader AI liability and regulatory mandates than EFF or Series 2026-01's open-weight safe harbors; useful to read alongside EFF to see real policy trade-offs.</p>
+          </article>
+          </div>
+        </div>
+        <div id="research-education" class="source-group">
+          <h3 class="source-group-title">Classrooms, economics, and institutional research</h3>
+          <div class="source-grid">
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Ethan Mollick (One Useful Thing)</h4>
+              <div class="source-links">
+                <a href="https://www.oneusefulthing.org/" rel="noopener noreferrer">oneusefulthing.org</a>
+                <a href="https://bsky.app/profile/emollick.bsky.social" rel="noopener noreferrer">Bluesky @emollick.bsky.social</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Wharton School professor studying AI in education and work.</p>
+            <p class="source-why" data-verbatim-why>Clearest, least condescending non-technical guide to what current AI systems can and cannot do, why traditional take-home essays broke, and how teachers can protect critical thinking.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: noticeably more pro-adoption and optimistic than civil-liberties watchdogs; read him for education and capabilities, not privacy or antitrust.</p>
+          </article>
+          <article class="source-card" data-verbatim-source>
+            <div class="source-card-head">
+              <h4>Brookings Institution &amp; Just Security</h4>
+              <div class="source-links">
+                <a href="https://www.brookings.edu/" rel="noopener noreferrer">brookings.edu</a>
+                <a href="https://bsky.app/profile/brookings.edu" rel="noopener noreferrer">Bluesky @brookings.edu</a>
+              </div>
+            </div>
+            <p class="source-funding" data-verbatim-funding>Nonprofit public-policy research institute (Brookings) and NYU Law-based national security forum (Just Security, justsecurity.org / @justsecurity.org).</p>
+            <p class="source-why" data-verbatim-why>Strong accessible research on local data-center backlash, wage-loss insurance, labor transitions, and statutory boundaries on military and intelligence AI.</p>
+            <p class="source-caveat" data-verbatim-caveat>Perspective note: mainstream institutional policy research; Brookings accepts diversified philanthropic and corporate grants (disclosed publicly).</p>
+          </article>
+          </div>
+        </div>
+        <div class="disclosure-box">
+          <p data-verbatim-disclosure>Why some well-known Washington tech-policy groups are not listed here: several respected D.C. nonprofits (such as the Center for Democracy and Technology, which publishes serious technical work) accept roughly 20% to 25% of their annual budget from corporate donors including OpenAI, Anthropic, Google, Meta, and Microsoft. Because non-experts often ask specifically for voices without direct AI-industry funding ties, this list prioritizes universities, reader-funded journalism, and member- or foundation-backed civil-liberties groups, with explicit perspective caveats on each entry.</p>
+        </div>
+      </section>
+
+      <nav class="brief-pager" aria-label="Series navigation">
+        <a class="pager-card" href="../">
+          <span class="pager-eyebrow">&larr; Back</span>
+          <span class="pager-title">Series 2026-01 Executive Overview</span>
+        </a>
+        <a class="pager-card pager-card-center" href="../../">
+          <span class="pager-eyebrow">Archive</span>
+          <span class="pager-title">All Policy Briefs</span>
+        </a>
+        <a class="pager-card pager-card-next" href="../power-water/">
+          <span class="pager-eyebrow">Start Statutory Briefs &rarr;</span>
+          <span class="pager-title">01: Power, Water &amp; Air</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Series 2026-01 Reader's Companion by Michael Paulauski &middot; December 15, 2026</div>
+      <div class="footer-links">
+        <a href="../">Series Overview</a>
+        <a href="./plain-english-guide.pdf">Download PDF</a>
+        <a href="./plain-english-guide.md">Markdown Source</a>
+        <a href="https://github.com/mike10010100/policy-briefs">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("theme-toggle-btn");
+      var copyPageBtn = document.getElementById("copy-page-btn");
+      var toast = document.getElementById("copy-toast");
+      var progressBar = document.getElementById("reading-progress");
+      var toastTimer = null;
+
+      function syncThemeButton() {
+        var current = root.getAttribute("data-theme") || "light";
+        themeBtn.textContent = current === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      syncThemeButton();
+
+      themeBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("ai-brief-theme", next);
+        } catch (e) {}
+        syncThemeButton();
+      });
+
+      function updateProgressBar() {
+        if (!progressBar) return;
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+
+      updateProgressBar();
+      window.addEventListener("scroll", updateProgressBar, { passive: true });
+      window.addEventListener("resize", updateProgressBar, { passive: true });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 1800);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label || "Link copied");
+          }).catch(function () {
+            showToast("Link ready in address bar");
+          });
+        } else {
+          var temp = document.createElement("input");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand("copy");
+            showToast(label || "Link copied");
+          } catch (e) {
+            showToast("Copy unavailable");
+          }
+          document.body.removeChild(temp);
+        }
+      }
+
+      copyPageBtn.addEventListener("click", function () {
+        var cleanUrl = window.location.origin + window.location.pathname;
+        if (window.location.protocol === "file:") {
+          cleanUrl = window.location.href.split("#")[0].split("?")[0];
+        }
+        copyText(cleanUrl, "Page link copied");
+      });
+
+      document.querySelectorAll(".copy-anchor-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var anchor = btn.getAttribute("data-anchor");
+          var base = window.location.href.split("#")[0];
+          history.replaceState(null, "", anchor);
+          copyText(base + anchor, "Link copied");
+        });
+      });
+
+      var mobileDetails = document.querySelector(".mobile-toc details");
+      if (mobileDetails) {
+        mobileDetails.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileDetails.removeAttribute("open");
+          });
+        });
+      }
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-link"));
+      var sections = tocLinks.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+      }).filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = "#" + entry.target.id;
+              tocLinks.forEach(function (link) {
+                link.classList.toggle("active", link.getAttribute("href") === id);
+              });
+            }
+          });
+        }, { rootMargin: "-15% 0px -70% 0px" });
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      var filterInput = document.getElementById("glossary-filter");
+      var countEl = document.getElementById("glossary-count");
+      var emptyEl = document.getElementById("glossary-empty");
+      var categoryBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
+      var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
+      var entries = Array.prototype.slice.call(document.querySelectorAll("[data-entry]"));
+      var activeCategory = "all";
+
+      function setActiveCategory(cat) {
+        activeCategory = cat;
+        categoryBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+        });
+      }
+
+      function applyGlossaryFilters() {
+        var q = filterInput ? filterInput.value.trim().toLowerCase() : "";
+        var visibleCount = 0;
+
+        entries.forEach(function (entry) {
+          var matchesCat = activeCategory === "all" || entry.getAttribute("data-category") === activeCategory;
+          var matchesSearch = !q || entry.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = matchesCat && matchesSearch;
+          entry.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        groups.forEach(function (group) {
+          var hasVisible = Array.prototype.some.call(
+            group.querySelectorAll("[data-entry]"),
+            function (card) { return card.style.display !== "none"; }
+          );
+          group.style.display = hasVisible ? "" : "none";
+        });
+
+        if (countEl) {
+          countEl.textContent = "Showing " + visibleCount + " of " + entries.length + " entries";
+        }
+        if (emptyEl) {
+          emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+        }
+      }
+
+      categoryBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setActiveCategory(btn.getAttribute("data-cat") || "all");
+          applyGlossaryFilters();
+        });
+      });
+
+      if (filterInput) {
+        filterInput.addEventListener("input", applyGlossaryFilters);
+      }
+
+      var popover = document.getElementById("term-popover");
+      var popoverTitle = document.getElementById("term-popover-title");
+      var popoverBody = document.getElementById("term-popover-body");
+      var popoverClose = document.getElementById("term-popover-close");
+      var popoverLink = document.getElementById("term-popover-link");
+      var activeTermEl = null;
+      var openedViaKeyboard = false;
+      var pulseTimer = null;
+      var openScrollY = 0;
+      var openTimestamp = 0;
+
+      function closePopover(restoreFocus) {
+        if (!popover) return;
+        popover.classList.remove("visible");
+        popover.hidden = true;
+        if (activeTermEl) {
+          var prevTermEl = activeTermEl;
+          prevTermEl.classList.remove("is-open");
+          prevTermEl.setAttribute("aria-expanded", "false");
+          activeTermEl = null;
+          if (restoreFocus && openedViaKeyboard) {
+            prevTermEl.focus({ preventScroll: true });
+          }
+        }
+        openedViaKeyboard = false;
+      }
+
+      function positionPopover(termEl) {
+        var rect = termEl.getBoundingClientRect();
+        var popWidth = popover.offsetWidth || 340;
+        var popHeight = popover.offsetHeight || 160;
+        var left = rect.left + (rect.width / 2) - (popWidth / 2);
+        left = Math.max(12, Math.min(left, window.innerWidth - popWidth - 12));
+        var top = rect.bottom + 8;
+        if (top + popHeight > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - popHeight - 8);
+        }
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function openPopover(termEl, viaKeyboard) {
+        if (!popover) return;
+        if (activeTermEl === termEl && !popover.hidden) {
+          closePopover(!!viaKeyboard);
+          return;
+        }
+        var targetId = termEl.getAttribute("data-glossary-target");
+        var card = targetId ? document.getElementById(targetId) : null;
+        if (!card) return;
+        var dt = card.querySelector("dt");
+        var dd = card.querySelector("dd");
+        if (!dt || !dd) return;
+
+        if (activeTermEl) {
+          activeTermEl.classList.remove("is-open");
+          activeTermEl.setAttribute("aria-expanded", "false");
+        }
+        activeTermEl = termEl;
+        openedViaKeyboard = !!viaKeyboard;
+        activeTermEl.classList.add("is-open");
+        activeTermEl.setAttribute("aria-expanded", "true");
+        popoverTitle.textContent = termEl.getAttribute("data-popover-title") || dt.textContent;
+        popoverBody.textContent = termEl.getAttribute("data-popover-body") || dd.textContent;
+        popoverLink.setAttribute("href", "#" + targetId);
+
+        openScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        openTimestamp = Date.now();
+        popover.hidden = false;
+        positionPopover(termEl);
+        popover.classList.add("visible");
+        if (openedViaKeyboard) {
+          popover.focus({ preventScroll: true });
+        }
+      }
+
+      document.querySelectorAll(".inline-term").forEach(function (termEl) {
+        termEl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openPopover(termEl, false);
+        });
+        termEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPopover(termEl, true);
+          }
+        });
+      });
+
+      if (popoverClose) {
+        popoverClose.addEventListener("click", function () {
+          closePopover(true);
+        });
+      }
+
+      if (popoverLink) {
+        popoverLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          var href = popoverLink.getAttribute("href");
+          var targetId = href ? href.replace(/^#/, "") : "";
+          var targetCard = targetId ? document.getElementById(targetId) : null;
+          closePopover(false);
+          if (!targetCard) return;
+          if (targetCard.style.display === "none") {
+            setActiveCategory("all");
+            if (filterInput) filterInput.value = "";
+            applyGlossaryFilters();
+          }
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          document.querySelectorAll(".glossary-card.highlight-pulse").forEach(function (el) {
+            el.classList.remove("highlight-pulse");
+          });
+          targetCard.classList.add("highlight-pulse");
+          clearTimeout(pulseTimer);
+          pulseTimer = setTimeout(function () {
+            targetCard.classList.remove("highlight-pulse");
+          }, 2200);
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        if (!popover || popover.hidden) return;
+        if (!popover.contains(e.target) && !e.target.classList.contains("inline-term")) {
+          closePopover(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closePopover(true);
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        if (!popover || popover.hidden) return;
+        if (Date.now() - openTimestamp < 180) return;
+        var curScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        if (Math.abs(curScrollY - openScrollY) > 80) {
+          closePopover(false);
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
