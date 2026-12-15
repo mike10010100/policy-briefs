@@ -553,8 +553,10 @@ def check_pdfs_and_labels():
 
     assert f"Overview PDF ({hub_pages} pp.)" in root_html
     assert f"Plain-English Guide ({comp_pages} pp.)" in root_html
-    assert f"Executive overview ({hub_pages} pp.)" in root_html
+    assert f"Executive overview ({hub_pages} pp.) + Reader's Companion ({comp_pages} pp.)" in root_html
     assert f"Download Overview PDF ({hub_pages} pp.)" in hub_web
+    assert "glossary-filter" not in hub_web and "openPopover" not in hub_web, "Dead glossary JS found in Hub"
+    assert "glossary-filter" not in comp_web and "openPopover" not in comp_web, "Dead glossary JS found in Companion"
     assert f"Executive Overview PDF ({hub_pages} pages)" in readme
     assert f"[PDF ({comp_pages} pp.)](./ai-governance/{pe['slug']}/{pe['pdf_filename']})" in readme
 

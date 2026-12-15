@@ -174,9 +174,7 @@ THEME_BOOT_SCRIPT = """  <script>
     })();
   </script>"""
 
-COMMON_READER_JS = """  <script>
-    (function () {
-      var root = document.documentElement;
+_BASE_READER_JS_BODY = """      var root = document.documentElement;
       var themeBtn = document.getElementById("theme-toggle-btn");
       var copyPageBtn = document.getElementById("copy-page-btn");
       var toast = document.getElementById("copy-toast");
@@ -288,8 +286,9 @@ COMMON_READER_JS = """  <script>
         sections.forEach(function (sec) {
           observer.observe(sec);
         });
-      }
+      }"""
 
+_GLOSSARY_READER_JS_BODY = """
       var filterInput = document.getElementById("glossary-filter");
       var countEl = document.getElementById("glossary-count");
       var emptyEl = document.getElementById("glossary-empty");
@@ -484,9 +483,10 @@ COMMON_READER_JS = """  <script>
         if (Math.abs(curScrollY - openScrollY) > 80) {
           closePopover(false);
         }
-      }, { passive: true });
-    })();
-  </script>"""
+      }, { passive: true });"""
+
+BASE_READER_JS = f"  <script>\n    (function () {{\n{_BASE_READER_JS_BODY}\n    }})();\n  </script>"
+SPOKE_READER_JS = f"  <script>\n    (function () {{\n{_BASE_READER_JS_BODY}\n{_GLOSSARY_READER_JS_BODY}\n    }})();\n  </script>"
 
 
 def build_series_nav_html(active_slug: str | None) -> str:
@@ -1032,7 +1032,7 @@ def build_hub_web_html(pdf_pages: int, spoke_pdf_pages: dict[str, int]) -> str:
 
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied</div>
 
-{COMMON_READER_JS}
+{BASE_READER_JS}
 </body>
 </html>
 """
@@ -1614,7 +1614,7 @@ def build_spoke_web_html(sp: dict, idx: int, pdf_pages: int) -> str:
 
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied</div>
 
-{COMMON_READER_JS}
+{SPOKE_READER_JS}
 </body>
 </html>
 """
@@ -1648,9 +1648,10 @@ def build_companion_md() -> str:
     for grp in pe["source_groups"]:
         lines.extend([f"#### {grp['title']}", ""])
         for item in grp["items"]:
+            bsky_str = " / ".join(b["handle"] for b in item["bluesky_links"])
             lines.extend(
                 [
-                    f"**{item['name']}** ({item['url_label']} · Bluesky {item['bluesky_handle']})",
+                    f"**{item['name']}** ({item['url_label']} · Bluesky {bsky_str})",
                     f"Funding: {render_md_inline(item['funding'])}",
                     render_md_inline(item["why"]),
                     render_md_inline(item["caveat"]),
@@ -1687,9 +1688,10 @@ def build_companion_print_html() -> str:
     for grp in pe["source_groups"]:
         cards = []
         for item in grp["items"]:
+            bsky_str = " / ".join(b["handle"] for b in item["bluesky_links"])
             cards.append(
                 f'        <div class="source-print-item">\n'
-                f'          <div class="source-print-name">{h_text(item["name"])} <span class="source-print-meta">({h_text(item["url_label"])} &middot; {h_text(item["bluesky_handle"])})</span></div>\n'
+                f'          <div class="source-print-name">{h_text(item["name"])} <span class="source-print-meta">({h_text(item["url_label"])} &middot; {h_text(bsky_str)})</span></div>\n'
                 f'          <p class="source-print-funding">{render_print_inline(item["funding"])}</p>\n'
                 f'          <p class="source-print-why">{render_print_inline(item["why"])}</p>\n'
                 f'          <p class="source-print-caveat">{render_print_inline(item["caveat"])}</p>\n'
@@ -1710,7 +1712,7 @@ def build_companion_print_html() -> str:
   <style>
     @page {{
       size: letter;
-      margin: 0.46in 0.6in 0.54in 0.6in;
+      margin: 0.45in 0.58in 0.50in 0.58in;
       @bottom-left {{
         content: "SERIES 2026-01 PLAIN-ENGLISH GUIDE  |  MICHAEL PAULAUSKI  |  {pe['date_upper']}";
         font-family: 'Liberation Sans', sans-serif;
@@ -1731,7 +1733,7 @@ def build_companion_print_html() -> str:
       padding: 0;
       font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
       font-size: 9.1pt;
-      line-height: 1.34;
+      line-height: 1.35;
       color: #111827;
       background: #ffffff;
     }}
@@ -1771,7 +1773,9 @@ def build_companion_print_html() -> str:
     .bluf-box h3 {{ margin: 0 0 3pt 0; color: #1e3a5f; }}
     .bluf-box p:last-child {{ margin-bottom: 0; }}
     .topic-block {{
-      margin-bottom: 7pt;
+      margin-bottom: 6.5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     h3 {{
       font-family: 'Liberation Sans', sans-serif;
@@ -1786,14 +1790,14 @@ def build_companion_print_html() -> str:
     .topic-block h3 {{ margin-top: 0; }}
     h4 {{
       font-family: 'Liberation Sans', sans-serif;
-      font-size: 8.4pt;
+      font-size: 8.1pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #1e3a5f;
-      margin: 6pt 0 3pt 0;
+      margin: 4.5pt 0 2.5pt 0;
       border-bottom: 0.6pt solid #cbd5e1;
-      padding-bottom: 1.5pt;
+      padding-bottom: 1.2pt;
       break-after: avoid;
       page-break-after: avoid;
     }}
@@ -1823,53 +1827,63 @@ def build_companion_print_html() -> str:
       color: #475569;
       margin: 0;
     }}
-    .sources-section {{ margin-top: 9pt; }}
+    .sources-section {{
+      margin-top: 0;
+      break-before: page;
+      page-break-before: always;
+    }}
+    .sources-section h3 {{ margin: 0 0 3pt 0; }}
+    .source-print-group {{
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }}
     .source-print-grid {{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 5.5pt 9pt;
+      gap: 3.5pt 8.5pt;
     }}
     .source-print-item {{
-      border-top: 1pt solid #cbd5e1;
-      padding-top: 3pt;
+      border-top: 0.85pt solid #cbd5e1;
+      padding-top: 2pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }}
     .source-print-name {{
       font-family: 'Liberation Sans', sans-serif;
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 1.5pt;
+      margin-bottom: 1pt;
     }}
     .source-print-meta {{
       font-weight: 400;
       color: #475569;
-      font-size: 7.6pt;
+      font-size: 7.3pt;
     }}
     .source-print-funding {{
       font-family: 'Liberation Sans', sans-serif;
-      font-size: 7.5pt;
+      font-size: 7.2pt;
+      line-height: 1.22;
       color: #475569;
-      margin-bottom: 2pt;
+      margin-bottom: 1.5pt;
     }}
     .source-print-why {{
-      font-size: 8.15pt;
-      line-height: 1.28;
-      margin-bottom: 2pt;
+      font-size: 7.8pt;
+      line-height: 1.24;
+      margin-bottom: 1.5pt;
     }}
     .source-print-caveat {{
-      font-size: 7.65pt;
-      line-height: 1.25;
+      font-size: 7.3pt;
+      line-height: 1.21;
       color: #475569;
       margin: 0;
     }}
     .disclosure-print {{
-      margin-top: 7pt;
-      padding-top: 5pt;
+      margin-top: 5pt;
+      padding-top: 4pt;
       border-top: 0.75pt solid #cbd5e1;
-      font-size: 8pt;
-      line-height: 1.29;
+      font-size: 7.45pt;
+      line-height: 1.24;
       color: #334155;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -1962,13 +1976,18 @@ def build_companion_web_html(pdf_pages: int) -> str:
     for grp in pe["source_groups"]:
         cards = []
         for item in grp["items"]:
+            bsky_links_html = "\n".join(
+                f'                <a href="{h(b["url"])}" rel="noopener noreferrer">'
+                f'{"Bluesky " if bi == 0 else ""}{h_text(b["handle"])}</a>'
+                for bi, b in enumerate(item["bluesky_links"])
+            )
             cards.append(
                 f'          <article class="source-card" data-verbatim-source>\n'
                 f'            <div class="source-card-head">\n'
                 f'              <h4>{h_text(item["name"])}</h4>\n'
                 f'              <div class="source-links">\n'
                 f'                <a href="{h(item["url"])}" rel="noopener noreferrer">{h_text(item["url_label"])}</a>\n'
-                f'                <a href="{h(item["bluesky_url"])}" rel="noopener noreferrer">Bluesky {h_text(item["bluesky_handle"])}</a>\n'
+                f"{bsky_links_html}\n"
                 f"              </div>\n"
                 f"            </div>\n"
                 f'            <p class="source-funding" data-verbatim-funding>{render_print_inline(item["funding"])}</p>\n'
@@ -2138,7 +2157,7 @@ def build_companion_web_html(pdf_pages: int) -> str:
 
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied</div>
 
-{COMMON_READER_JS}
+{BASE_READER_JS}
 </body>
 </html>
 """
@@ -2260,7 +2279,7 @@ def build_root_index_html(hub_pages: int, spoke_pdf_pages: dict[str, int], comp_
           <span class="entry-code">{h_text(hub['code'])}</span>
           <span>{h_text(data.SITE['date'])}</span>
           <span class="entry-meta-sep" aria-hidden="true">&middot;</span>
-          <span>Executive overview ({hub_pages} pp.) + 6 issue briefs ({total_glossary} glossary entries)</span>
+          <span>Executive overview ({hub_pages} pp.) + Reader's Companion ({comp_pages} pp.) + 6 issue briefs ({total_glossary} glossary entries)</span>
         </div>
 
         <h3 class="entry-title">
@@ -2725,7 +2744,7 @@ def main() -> int:
                     pe["og_description"],
                     ["Power & Capture", "Surveillance & Rights", "Voice-Clone Scams", "Schools & Critical Thinking", "Bills, Water & Kids", "Independent Sources"],
                     f"mike10010100.github.io/policy-briefs/ai-governance/{pe['slug']}",
-                    f"Reader's Companion · {comp_pages}-Page PDF · Vetted Sources",
+                    f"Reader's Companion · {comp_pages}-Page PDF · Funding Notes",
                 ),
             ),
         ]
